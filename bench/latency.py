@@ -31,7 +31,7 @@ def main():
             'decode':'fixed max horizon AR+refinement; excludes preprocessing and string decoding',
             'timings_ms':elapsed}
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(result,indent=2)+'\n')
+    args.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print('median_ms:',result['median_ms'])
     return 0
 

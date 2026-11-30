@@ -92,7 +92,7 @@ def main():
               'refine_iters': system.model.refine_iters, 'batch_size': 1, 'input_shape': [1,3,32,128],
               'horizon': 'fixed maximum; no early termination', 'verified_samples': len(samples),
               'max_abs_error': maximum_error, 'precision': 'fp32'}
-    args.output.with_suffix('.json').write_text(json.dumps(record, indent=2) + '\n')
+    args.output.with_suffix('.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record, indent=2))
     return 0
 

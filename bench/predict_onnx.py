@@ -29,7 +29,7 @@ def main():
     from PIL import Image
     from dfd.evaluation import read_lmdb, split_dir
     from dfd.teacher_data import image_transform
-    meta=json.loads(args.model.with_suffix('.json').read_text())
+    meta=json.loads(args.model.with_suffix('.json').read_text(encoding='utf-8'))
     opts=ort.SessionOptions();opts.intra_op_num_threads=4;opts.inter_op_num_threads=1
     session=ort.InferenceSession(str(args.model),sess_options=opts,providers=['CPUExecutionProvider'])
     transform=image_transform(False)
