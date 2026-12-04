@@ -1,30 +1,27 @@
 # Third-party sources and attribution
 
-No upstream PARSeq/VietTDR implementation or dataset is vendored in this repository.
+No upstream PARSeq, VietOCR, VietTDR implementation, pretrained checkpoint, or VinText image dataset is vendored in this repository.
 
-The teacher imports PARSeq from a separate checkout pinned to
-`1902db043c029a7e03a3818c616c06600af574be`. Training/permutation logic and the
-AdamW/one-cycle optimizer remain upstream implementations. Keep that checkout's
-LICENSE/NOTICE. The pretrained English checkpoint URL and full SHA-256 are recorded
-with each run. Direct teacher dependencies are pinned in `requirements-teacher.txt`;
-the actual package environment is snapshotted in the run artifacts.
+## Pinned upstream repositories
 
-Before integration:
+1. **PARSeq** (<https://github.com/baudm/parseq>, Apache-2.0)
+   - Imported from a separate checkout pinned to `1902db043c029a7e03a3818c616c06600af574be`.
+   - Provides the ViT encoder, permutation language modeling decoder, AdamW/OneCycleLR training recipe, and pretrained English PARSeq-S checkpoint (URL and SHA-256 recorded in `docs/TEACHER.md` and each run's `initialization.json`).
+   - Preserve upstream `LICENSE` and `NOTICE` in the external checkout.
 
-- Pin PARSeq to a full upstream commit and record the pretrained checkpoint hash.
-- Review and retain the applicable upstream LICENSE/NOTICE.
-- Verify the exact VietTDR repository and credit borrowed implementation separately
-  from the inherited head concept.
-- Cite Structural KD for marginal distillation and Hinton et al. for standard KD.
-- Verify VinText and optional dataset terms; do not redistribute images/crops here.
+2. **VietOCR** (<https://github.com/pbcquoc/vietocr>)
+   - Imported from a separate checkout pinned to `fe8c3a7fc714aec57ab81cec844eb3adf0c1636c` for the E1 `vgg_seq2seq` baseline.
+   - Pretrained `vgg_seq2seq.pth` (`https://vocr.vn/data/vietocr/vgg_seq2seq.pth`) is verified by SHA-256 `0921503a41375a0584268e23ef3d414ea478a8fe8777865c7745d38f2d0bc5db` in `dfd/baselines.py`.
 
-Primary PARSeq references inspected while preparing the scaffold:
+## Dataset and method references
 
-- https://github.com/baudm/parseq
-- https://github.com/baudm/parseq/blob/main/requirements/core.txt
-- https://github.com/baudm/parseq/blob/main/requirements/train.txt
-- https://github.com/baudm/parseq/blob/main/LICENSE
-- https://github.com/baudm/parseq/blob/main/NOTICE
+- **VinText:** Nguyen et al. (CVPR 2021), *"Dictionary-guided Scene Text Recognition"*. Raw images, word crops, and transcripts are kept outside Git and must not be redistributed publicly.
+- **Knowledge Distillation:** Hinton, Vinyals, and Dean (2015), *"Distilling the Knowledge in a Neural Network"*.
+- **Structural / Marginal Knowledge Distillation:** Inherited marginalization principle adapted to Vietnamese base/modifier/tone decomposition in `dfd/distill.py`.
+- **VietTDR:** Inherited factorized Vietnamese character-head concept; implemented independently for PARSeq in `dfd/heads.py`.
 
-These links identify upstream references. The pinned checkout and actual teacher
-environment are documented in `docs/TEACHER.md` and each run's metadata.
+## Runtime dependencies
+
+- Scaffold/test dependencies: `requirements.txt`, `requirements-dev.txt`.
+- Training dependencies: `requirements-teacher.txt`, `requirements-train.in`.
+- CPU serving demo dependencies (no PyTorch): `serve/requirements.in` (`fastapi`, `uvicorn`, `onnxruntime`, `pillow`, `numpy`, `python-multipart`).

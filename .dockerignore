@@ -1,0 +1,17 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+results
+docs
+notebooks
+tests
+scripts
+configs
+data
+dfd
+*.pt
+*.ckpt
+*.onnx
+*.mdb
