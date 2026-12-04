@@ -1,7 +1,7 @@
-# Draft serving dependencies; pin/lock after validating an exported ONNX model.
-fastapi
-uvicorn
-onnxruntime
-Pillow
-numpy
-python-multipart
+# Pinned CPU serving dependencies for Vi-DFD ONNX FastAPI demo.
+fastapi==0.115.6
+uvicorn==0.34.0
+onnxruntime==1.20.1
+pillow==10.4.0
+numpy==1.26.4
+python-multipart==0.0.20
