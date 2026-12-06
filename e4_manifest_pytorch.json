@@ -1,0 +1,47 @@
+{
+  "backend": "pytorch",
+  "runs": [
+    {
+      "model": "teacher",
+      "seed": 42,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261130T152315Z_teacher_s42_1887a4b1"
+    },
+    {
+      "model": "ti_ce",
+      "seed": 42,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261119T040944Z_ti_ce_s42_09b547de"
+    },
+    {
+      "model": "ti_ce",
+      "seed": 43,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261119T055922Z_ti_ce_s43_10540ebb"
+    },
+    {
+      "model": "ti_ce",
+      "seed": 44,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261119T060454Z_ti_ce_s44_e4192a60"
+    },
+    {
+      "model": "ti_dfd",
+      "seed": 42,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261119T135316Z_ti_dfd_s42_e9f45665"
+    },
+    {
+      "model": "ti_dfd",
+      "seed": 43,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261123T044842Z_ti_dfd_s43_e10e48f5"
+    },
+    {
+      "model": "ti_dfd",
+      "seed": 44,
+      "precision": "fp32",
+      "run_dir": "/content/drive/MyDrive/BTL DL/runs/20261123T040349Z_ti_dfd_s44_f422c7ea"
+    }
+  ]
+}
