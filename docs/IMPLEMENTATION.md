@@ -28,8 +28,7 @@
 8. Implement/export ONNX, benchmark on one machine (E6), analyze validation errors (E7).
 9. Implement `/recognize`, final CPU dependencies and the demo Docker image.
 
-Teacher, student training (`dfd/student.py`) and `eval.py` are implemented. `/health` is available in the API skeleton; `/recognize`
-returns HTTP 501 rather than placeholder OCR predictions.
+Teacher, student training (`dfd/student.py`) and `eval.py` are implemented. The CPU demo in `serve/` implements `/health` and `/recognize` on exported ONNX models.
 
 ## Decisions made
 

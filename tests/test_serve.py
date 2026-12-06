@@ -1,6 +1,5 @@
 import io
 import json
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -8,7 +7,7 @@ import pytest
 
 
 def test_preprocess_matches_torchvision_image_transform():
-    torch = pytest.importorskip("torch")
+    pytest.importorskip("torch")
     from dfd.teacher_data import image_transform
     from serve.inference import preprocess_image
 

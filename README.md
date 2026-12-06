@@ -61,10 +61,6 @@ Model dependencies in `requirements-train.in` are an **unlocked draft**, not a v
 ```text
 vi-dfd/
 ├── configs/                 # standalone YAML per planned run; manifest + tuning policy
-├── data/                    # scaffold/module entry points; completed in notebook pipeline
-│   ├── crop_vintext.py
-│   ├── make_splits.py
-│   └── subsets.py
 ├── dfd/
 │   ├── vietchar.py          # 229-class vocabulary, decomposition/composition, marginalization matrices
 │   ├── heads.py             # factorized head with masked composition
@@ -78,7 +74,7 @@ vi-dfd/
 ├── serve/                   # FastAPI ONNX CPU demo (app.py, Dockerfile, requirements.in)
 ├── results/                 # documented CSV schema; generated artifacts ignored by Git
 ├── tests/
-├── scripts/                 # scaffold checks and other utilities
+├── scripts/                 # run queue, evaluation, analysis (E2/E4/E5/E7) and consistency checks
 ├── docs/                    # artifact checklist, implementation tasks, proposal notes
 ├── notebooks/
 │   ├── 01_overview_dataset.ipynb
@@ -90,7 +86,7 @@ vi-dfd/
 └── README.md
 ```
 
-The **overview, word-crop preprocessing, EDA, and dataset splitting are all carried out in Jupyter notebooks**. The existing `data/crop_vintext.py`, `data/make_splits.py`, and `data/subsets.py` paths belong to the scaffold and must not be documented as the notebooks' execution commands.
+The **overview, word-crop preprocessing, EDA, and dataset splitting are all carried out in Jupyter notebooks**. There are no separate data-preparation scripts; the notebooks are the only entry point.
 
 ## VinText data preparation
 

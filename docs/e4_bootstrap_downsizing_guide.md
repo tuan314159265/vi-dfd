@@ -13,7 +13,7 @@ from google.colab import drive
 drive.mount('/content/drive')
 %cd /content/vi-dfd
 !pip install rapidfuzz==3.10.1 numpy matplotlib
-!python scripts/analyze_e4.py --manifest e4_manifest_pytorch.json --mode pytorch --output '/content/drive/MyDrive/BTL DL/results/e4/teacher_student'
+!python scripts/analyze_e4.py --manifest docs/e4_manifest_pytorch.example.json --mode pytorch --output '/content/drive/MyDrive/BTL DL/results/e4/teacher_student'
 ```
 
 Tùy chọn `--allow-partial` chỉ cho phép thiếu mục run trong manifest, không bỏ qua file mất hoặc dữ liệu không khớp. Dùng thư mục output mới để không lẫn kết quả cũ.

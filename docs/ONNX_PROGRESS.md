@@ -1,5 +1,7 @@
 # ONNX / E4 & E6 Progress — 30/11/2026
 
+> **Superseded for E6 latency.** The final 30-model, single-session numbers are in [RESULTS_E6_ONNX.md](RESULTS_E6_ONNX.md); the latencies below come from the earlier 26-model session. Accuracy figures are unchanged.
+
 Implemented PARSeq fixed-horizon AR + refinement ONNX export (batch 1, opset 17), dynamic INT8 constant-weight `MatMul`/`Gemm` quantization, source-ID prediction CSV export, and CPU latency measurement.
 
 All **26/26 ONNX tasks** (`../onnx_artifacts/completion.json`, `status: completed`) are finished: 13 checkpoints (`teacher_s42` plus seeds 42, 43, 44 for `ti_ce`, `ti_factorized`, `ti_kd`, and `ti_dfd`) × 2 precisions (`fp32` and `int8_dynamic`). Checkpoint mapping from the group archive is recorded in `../onnx_artifacts/group_models.json`. All ONNX models, predictions, and latency JSONs are stored outside Git in `../onnx_artifacts/` (~549 MB); all 26 scored run directories are stored outside Git in `results/runs/` (each evaluated on all 7,201 `test` and 10,068 `unseen_test` samples across all 4 subsets via `eval.py --predictions-dir` under Decision 4 metrics). All 26 latency JSONs were re-measured in one uninterrupted plugged-in CPU session (`2026-11-30 16:20–16:22 +07:00`, `performance` power profile) to satisfy the single-session E6 protocol.

@@ -55,6 +55,8 @@ E5,evaluate,ti_dfd,43,fp32,1.0,configs/runs/E5/ti_dfd_s43.yaml,,,planned
 E5,evaluate,ti_dfd,44,fp32,1.0,configs/runs/E5/ti_dfd_s44.yaml,,,planned
 E5,train,ti_ce,42,fp32,0.25,configs/runs/E5/ti_ce_s42_fraction25.yaml,,,planned
 E5,train,ti_dfd,42,fp32,0.25,configs/runs/E5/ti_dfd_s42_fraction25.yaml,,,planned
+E5,train,ti_factorized,42,fp32,0.25,configs/runs/E5/ti_factorized_s42_fraction25.yaml,,,planned
+E5,train,ti_kd,42,fp32,0.25,configs/runs/E5/ti_kd_s42_fraction25.yaml,,,planned
 E5,train,ti_ce,42,fp32,0.5,configs/runs/E5/ti_ce_s42_fraction50.yaml,,,planned
 E5,train,ti_dfd,42,fp32,0.5,configs/runs/E5/ti_dfd_s42_fraction50.yaml,,,planned
 E6,benchmark,teacher,42,fp32,1.0,configs/runs/E6/teacher_s42_fp32.yaml,,,planned

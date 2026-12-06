@@ -119,7 +119,6 @@ def load(path):
 def test_lock_writes_selected_values_by_rule(policy, locked_setup):
     runs, configs, out = locked_setup
     e2_tuning.lock(policy, runs, configs, out)
-    dfd = ("temperature", "lambda"), (4.0, 0.5)
     for path in (configs / "E2/ti_dfd_s43.yaml", configs / "E4/ti_dfd_s44_int8_dynamic.yaml", configs / "E5/ti_dfd_s42_fraction25.yaml",
                  configs / "E6/ti_dfd_s42_fp32.yaml", configs / "E7/ti_dfd_s42.yaml", configs / "E3/marginal_joint_kd_s42.yaml",
                  configs / "E3/tone_only_kd_s42.yaml", configs / "E3/no_validity_mask_s42.yaml"):

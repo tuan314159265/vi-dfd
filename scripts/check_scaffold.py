@@ -11,8 +11,7 @@ from dfd.config import load_config  # noqa: E402
 
 
 REQUIRED = (
-    "configs", "data/crop_vintext.py", "data/make_splits.py", "data/subsets.py",
-    "dfd/vietchar.py", "dfd/heads.py", "dfd/distill.py", "dfd/metrics.py",
+    "configs", "dfd/vietchar.py", "dfd/heads.py", "dfd/distill.py", "dfd/metrics.py",
     "train.py", "eval.py", "bench", "serve/Dockerfile", "results", "README.md",
     "requirements.txt", "configs/run_manifest.csv",
 )
@@ -38,7 +37,6 @@ def main() -> int:
     if {row["experiment"] for row in rows} != {f"E{i}" for i in range(1, 8)}:
         raise SystemExit("Missing experiment coverage in E1–E7")
     print(f"All {len(REQUIRED)} required artifact/support paths exist; {len(rows)} run configs match the manifest.")
-    print("Scaffold coverage only. Research backends and experiments remain pending.")
     return 0
 
 
