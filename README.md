@@ -5,21 +5,14 @@ BTL Deep Learning, HCMUT. Research proposal: **PARSeq-S → PARSeq-Ti** on Vietn
 
 ## Status
 
-This repository is an **initialized research scaffold**. Dataset exploration and preprocessing are conducted in **Jupyter notebooks**, separate from the research training scaffold.
+All core training, evaluation, ONNX export/quantization, CPU benchmarking, and serving components are implemented (datasets, checkpoints, and ONNX binaries stay outside Git):
 
-- **Working scaffold:** configuration validation, Unicode decomposition helpers, fixed-seed utilities, tests, and run preparation with CSV/commit metadata.
-- **Dataset overview — executed in a Jupyter notebook:** inspected VinText images, annotations and source splits; verified the counts recorded below.
-- **Task 1 — Word cropping — implemented in a Jupyter notebook:** reads source image/annotation pairs, filters ignored labels, normalizes NFC, performs perspective cropping, and writes `crops/` and `metadata.csv` under `processed/vintext_notebook/`.
-- **Task 2 — EDA — performed in a Jupyter notebook:** explores crop/annotation characteristics and Vietnamese text/diacritics. Specific plots/statistics should be cited from saved notebook outputs rather than assumed from this README.
-- **Task 3 — Splitting and LMDB:** notebook pipeline reproduced locally on 09/11; all four LMDBs read back successfully. Train/val/test/unseen counts: 23,269 / 2,507 / 7,201 / 10,068 before training-only filtering. Frozen artifacts stay outside Git.
-- **Notebook implementation is separate from the `data/*.py` scaffold:** do not treat those Python files as the implementation of Tasks 1–3.
-- **Vocabulary and student head:** `dfd/vietchar.py` holds the 229-class table and marginalization matrices; `dfd/heads.py` holds the factorized head, verified on upstream PARSeq.
-- **Teacher pipeline implemented:** pinned PARSeq-S integration, pretrained English weights with a new 229-class head, Vietnamese-safe LMDB loading, validation and checkpointing. See [Task 9 instructions](docs/TEACHER.md).
-- **Shared budget fixed:** batch 64 / 20 epochs; CUDA memory probe recorded in `configs/training_budget.yaml`. Teacher completed 20 epochs: best validation **88.67%**, heavy-word accuracy **91.26%** at epoch 18; [results/provenance](docs/RESULTS_E1_TEACHER.md).
-- **Distillation and evaluation code:** DFD and standard KD losses with shared PARSeq permutations (`dfd/distill.py`, `dfd/parseq_kd.py`); component metrics and `eval.py` on the frozen splits (`dfd/metrics.py`, `dfd/evaluation.py`).
-- **Not implemented yet:** student training entry point in `train.py`, ONNX benchmarking, and serving.
-
-Prepared runs contain **no accuracy or latency measurements**. Dataset preprocessing and notebook code do not imply that training has been completed.
+- **Data pipeline (Jupyter notebooks `01 → 04`):** VinText overview, perspective word cropping with NFC normalization, EDA, duplicate-grouped splitting (SHA-256 + 64-bit pHash), frozen evaluation subsets, and LMDB export (`23,269 / 2,507 / 7,201 / 10,068` crops across `train / val / test / unseen_test`). Reference hashes are frozen in `configs/data_reference.json`.
+- **Vocabulary, factorized head & DFD loss:** 229-class Vietnamese table (`dfd/vietchar.py`), factorized output head with masked valid-character composition (`dfd/heads.py`), marginal/joint KD & DFD losses (`dfd/distill.py`), and shared-permutation PARSeq distillation (`dfd/parseq_kd.py`).
+- **Training & baselines:** Teacher PARSeq-S (`dfd/teacher.py`, best val **88.67%** at epoch 18; [docs/RESULTS_E1_TEACHER.md](docs/RESULTS_E1_TEACHER.md)), student PARSeq-Ti variants (`dfd/student.py`, `train.py`), and E1 CRNN (`5,414,885` params) + VietOCR `vgg_seq2seq` (`22,371,113` params) baselines (`dfd/baselines.py`; [docs/RESULTS_E1_BASELINES.md](docs/RESULTS_E1_BASELINES.md)).
+- **Shared evaluation:** Decision 4 metrics (case-insensitive NFC word accuracy, 1-NED, micro Base/Modifier/Tone ER, separate insertions/deletions, 6×6 tone confusion) in `dfd/metrics.py`, `dfd/evaluation.py`, and `eval.py`.
+- **ONNX export, dynamic INT8, E4 bootstrap & E6 CPU latency:** `bench/` scripts cover batch-1 opset-17 export, dynamic INT8 (`MatMul`/`Gemm`) quantization, CSV prediction export, paired word-level bootstrap CIs, and same-machine single-session CPU timing across all 30 models (see PR #7 & PR #9).
+- **CPU Demo (`serve/`):** FastAPI + ONNX Runtime CPU service (`/`, `/health`, `/recognize`) supporting exported PARSeq, CRNN, and VietOCR ONNX models, packaged in `serve/Dockerfile` without PyTorch dependencies.
 
 ## Setup and smoke check
 
@@ -81,8 +74,8 @@ vi-dfd/
 │   └── runtime.py
 ├── train.py
 ├── eval.py
-├── bench/                   # ONNX export, quantization and benchmark entry points
-├── serve/                   # FastAPI entry point + CPU Dockerfile skeleton
+├── bench/                   # ONNX export, quantization, E4 bootstrap and CPU latency tools
+├── serve/                   # FastAPI ONNX CPU demo (app.py, Dockerfile, requirements.in)
 ├── results/                 # documented CSV schema; generated artifacts ignored by Git
 ├── tests/
 ├── scripts/                 # scaffold checks and other utilities
@@ -295,17 +288,98 @@ Detailed experiment notes are in [docs/proposal/00 - Tổng quan.md](docs/propos
 [Artifact checklist](docs/ARTIFACT_CHECKLIST.md) maps every path in the supplied tree.  
 [Implementation tasks](docs/IMPLEMENTATION.md) distinguish working utilities from pending research code.
 
+## Reproducing data, checkpoints, experiments, and demo
+
+### 1. Obtaining datasets and upstream checkpoints (kept outside Git)
+
+- **VinText dataset:** Obtain the original VinText scene-text dataset from its official authors (Nguyen et al., CVPR 2021 — *"Dictionary-guided Scene Text Recognition"*). Place the unmodified archive under `<workspace>/dataset/` and run notebooks `01 → 04` to generate `<DATA_ROOT>/lmdb/` and `<DATA_ROOT>/splits/`. Verify your split hashes against `configs/data_reference.json` using `python scripts/check_data.py --data-root <DATA_ROOT>`.
+- **Upstream PARSeq (pinned commit):**
+  ```bash
+  git clone https://github.com/baudm/parseq ~/.cache/vi-dfd/parseq
+  git -C ~/.cache/vi-dfd/parseq checkout 1902db043c029a7e03a3818c616c06600af574be
+  ```
+  Pretrained English PARSeq-S weights are downloaded automatically via PyTorch Hub on first run and verified by SHA-256 (see [docs/TEACHER.md](docs/TEACHER.md)).
+- **Upstream VietOCR (for E1 baseline, pinned commit):**
+  ```bash
+  git clone https://github.com/pbcquoc/vietocr ~/.cache/vi-dfd/vietocr
+  git -C ~/.cache/vi-dfd/vietocr checkout fe8c3a7fc714aec57ab81cec844eb3adf0c1636c
+  ```
+  Pretrained `vgg_seq2seq.pth` is downloaded automatically from `https://vocr.vn/data/vietocr/vgg_seq2seq.pth` and verified against SHA-256 `0921503a41375a0584268e23ef3d414ea478a8fe8777865c7745d38f2d0bc5db` (see [docs/BASELINES.md](docs/BASELINES.md)).
+- **Trained checkpoints & ONNX exports:** Stored in the team's private artifact storage (`BTL DL/runs/` and `BTL DL/onnx_e4_e6/`), never committed to Git. To reproduce from scratch, train the teacher first, then student runs under `configs/runs/E2/`–`E5/`.
+
+### 2. Core training, evaluation, and ONNX commands
+
+```bash
+# Train teacher (E1) or student (E2/E3/E5)
+python train.py --config configs/runs/E1/teacher_s42.yaml --data-root <DATA_ROOT>
+python train.py --config configs/runs/E2/ti_dfd_s42.yaml --data-root <DATA_ROOT> --teacher-checkpoint <TEACHER_CKPT>
+
+# Evaluate checkpoint or pre-decoded CSV predictions with shared Decision 4 metrics
+python eval.py --config configs/runs/E2/ti_dfd_s42.yaml --checkpoint <BEST_CKPT> \
+  --data-root <DATA_ROOT>/lmdb --subset-dir <DATA_ROOT>/splits/subsets
+
+# Export ONNX (FP32 opset 17), quantize dynamic INT8, benchmark CPU latency (batch 1, 4 threads)
+python bench/export_onnx.py --checkpoint <BEST_CKPT> --output <OUT>/ti_dfd_s42_fp32.onnx --verify-data <DATA_ROOT>/lmdb/val
+python bench/quantize.py --input <OUT>/ti_dfd_s42_fp32.onnx --output <OUT>/ti_dfd_s42_int8.onnx
+python bench/latency.py --model <OUT>/ti_dfd_s42_int8.onnx --output <OUT>/ti_dfd_s42_int8_dynamic_latency.json
+```
+
+### 3. Running the CPU demo (FastAPI + Docker)
+
+The serving layer (`serve/app.py`) uses **ONNX Runtime CPU only** (no PyTorch required) and automatically detects PARSeq, CRNN (CTC), or VietOCR (`vietocr_ar`) decoding from the sidecar `<model>.json` file.
+
+**Option A — Run in Docker (recommended, reproducible CPU image):**
+
+```bash
+docker build -f serve/Dockerfile -t vi-dfd-serve .
+
+# Mount your local folder containing <model>.onnx and <model>.json (read-only)
+docker run --rm -p 8000:8000 \
+  -v /path/to/onnx_artifacts:/models:ro \
+  -e MODEL_PATH=/models/ti_dfd_s42_int8.onnx \
+  -e OMP_NUM_THREADS=4 \
+  vi-dfd-serve
+```
+
+**Option B — Run locally in `.venv`:**
+
+```bash
+python -m pip install -r serve/requirements.in
+MODEL_PATH=/path/to/onnx_artifacts/ti_dfd_s42_int8.onnx uvicorn serve.app:app --host 0.0.0.0 --port 8000
+```
+
+**Test the live API or open the browser UI (`http://localhost:8000/`):**
+
+```bash
+curl http://localhost:8000/health
+curl -X POST http://localhost:8000/recognize -F "image=@/path/to/word_crop.png"
+```
+
+Example response:
+
+```json
+{
+  "text": "tiếng",
+  "confidence": 0.991421,
+  "inference_ms": 8.412,
+  "precision": "int8_dynamic",
+  "decode_type": "parseq",
+  "model": "ti_dfd_s42_int8.onnx"
+}
+```
+
 ## Data and dataset terms
 
-Store datasets outside this repo and configure their paths. Do not commit VinText images, word crops, pretrained weights or checkpoints. Verify dataset terms before use; README/setup instructions should point users to the original source.
+Store datasets outside this repo and configure their paths. Do not commit VinText images, word crops, pretrained weights or checkpoints. Verify dataset terms before use; this README points users to the original source rather than redistributing data.
 
-The vocabulary has **229 classes: 228 characters + EOS** (94 printable ASCII + 134 Vietnamese letters). Check it against the data with `python scripts/check_vocab_coverage.py results/eda/tables/04_character_vocabulary.csv`. Alignment denominators and tuning-budget fairness still need final decisions.
+The vocabulary has **229 classes: 228 characters + EOS** (94 printable ASCII + 134 Vietnamese letters). Check it against the data with `python scripts/check_vocab_coverage.py results/eda/tables/04_character_vocabulary.csv`.
 
 ## Attribution
 
-- PARSeq: <https://github.com/baudm/parseq> — intended backbone; no upstream implementation is vendored in this scaffold. Preserve applicable LICENSE/NOTICE when integrating code.
-- VietTDR: inherited factorized-head concept per the supplied proposal; repository URL and bibliographic details still need verification.
-- Structural Knowledge Distillation: inherited marginal-distillation principle.
-- The DFD adaptation and compression analysis are proposed contributions, pending evidence.
+- **PARSeq:** Bautista & Atienza (ECCV 2022), <https://github.com/baudm/parseq> — pinned at commit `1902db043c029a7e03a3818c616c06600af574be` (Apache-2.0; not vendored). Provides the ViT encoder, permutation language modeling decoder, and pretrained English PARSeq-S weights.
+- **VietOCR:** Phạm Bảo Quốc, <https://github.com/pbcquoc/vietocr> — pinned at commit `fe8c3a7fc714aec57ab81cec844eb3adf0c1636c` (not vendored). Used as the E1 `vgg_seq2seq` Vietnamese STR baseline.
+- **VinText dataset:** Nguyen et al. (CVPR 2021), *"Dictionary-guided Scene Text Recognition"* — source benchmark images and annotations (kept outside Git).
+- **VietTDR:** Inherited factorized base/modifier/tone head concept; our implementation in `dfd/heads.py` is written from scratch to plug into PARSeq.
+- **Knowledge Distillation & Structural KD:** Hinton et al. (2015) for standard temperature-scaled KL distillation; Structural KD for the marginal-distillation principle adapted here to Vietnamese diacritic decomposition (DFD).
 
-No project redistribution license has been chosen yet. Upstream code and datasets retain their respective terms. See [THIRD_PARTY.md](THIRD_PARTY.md).
+Upstream code, pretrained checkpoints, and datasets retain their respective licenses and terms. See [THIRD_PARTY.md](THIRD_PARTY.md).
