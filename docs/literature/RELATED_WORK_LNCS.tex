@@ -1,0 +1,58 @@
+% Drop-in Section 2 for Springer LNCS (llncs.cls + splncs04 bibliography style).
+% Companion bibliography: docs/literature/references.bib
+% Required packages in main preamble: \usepackage{booktabs}, \usepackage{amsmath}, \usepackage{amssymb}
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Scene Text Recognition: From CTC to Permutation Language Modeling}
+
+Scene text recognition (STR) has evolved along three primary decoding paradigms that trade off contextual modeling against inference latency. Early end-to-end recognizers follow the CRNN architecture~\cite{shi2017crnn}, pairing a convolutional feature extractor and bidirectional LSTM with Connectionist Temporal Classification (CTC)~\cite{graves2006ctc}. Because CTC predicts frame-level distributions in a single non-autoregressive pass, CRNN-style models achieve low CPU latency and simple static-graph export; however, their conditional independence assumption across output frames limits language modeling, making visually ambiguous diacritics difficult to disambiguate from word context alone.
+
+To capture stronger sequence dependencies, attention-based encoder--decoder models generate characters autoregressively conditioned on previously emitted tokens. In Vietnamese OCR practice, VGG--BiGRU sequence-to-sequence models such as VietOCR~\cite{vietocr} remain widely deployed baselines due to their strong accuracy on pre-trained Vietnamese corpora, but their large recurrent decoders and convolutional backbones incur substantial parameter counts and sequential CPU overhead. Two-stage iterative approaches such as ABINet~\cite{fang2021abinet} decouple visual prediction from an autonomous bidirectional language model (LM) that iteratively refines character predictions; yet as noted by Bautista and Atienza~\cite{parseq2022}, conditioning an external LM independently of the image can erroneously overwrite visually correct characters while adding architectural complexity.
+
+PARSeq~\cite{parseq2022} resolves this trade-off by training a unified Vision Transformer (ViT, $8 \times 4$ patches) encoder and Transformer decoder via Permutation Language Modeling (PLM) over $K=6$ sampled factorization orders. Sharing weights across permutations allows a single recognizer to perform context-free non-autoregressive decoding, context-aware autoregressive decoding, and bidirectional iterative refinement while remaining strictly image-conditioned. Crucially for compression studies, PARSeq provides a scaled-down variant, PARSeq-Ti (DeiT-Ti width), whose parameter and FLOP footprint is comparable to CRNN while preserving markedly higher accuracy~\cite{parseq2022}. This pairing makes PARSeq-S $\rightarrow$ PARSeq-Ti a clean, controlled backbone axis for isolating capacity reduction without confounding architectural paradigm shifts.
+
+\subsection{Vietnamese Scene Text Recognition and Diacritic Modeling}
+
+Although Vietnamese uses an extended Latin alphabet, stacked vowel modifiers and six lexical tones produce fine-grained visual cues that occupy only a few pixels in low-resolution word crops. Recent surveys of Vietnamese document analysis and recognition~\cite{surveyVietnamese2025} and benchmarks across receipts (MC-OCR, 2,436 images~\cite{mcocr2021}), scene detection (VnSceneText, 3,000 images~\cite{vnscenetext2024}; diacritic-aware detection~\cite{diacriticDetection2024}), and urban spotting ensembles~\cite{ensembleVintext2023} consistently identify diacritic confusion and limited annotated data as central bottlenecks.
+
+Nguyen et al.~\cite{vintext2021} introduced VinText (2,000 scene images, 56,084 annotated text instances across 1,200/300/500 source splits) together with a dictionary-guided recognizer that integrates lexicon candidates during both training (via an edit-distance-weighted target distribution and KL-trained visual compatibility scorer) and inference. While effective on in-vocabulary words, lexicon matching inherently depends on dictionary coverage and struggles on out-of-vocabulary or unseen words such as proper nouns and rare diacritic forms. Notably, VinText~\cite{vintext2021} (Sect.~5.3) also explored \emph{sequential} Vietnamese diacritic decomposition, emitting base letters and diacritic marks as separate tokens; however, sequential decomposition lengthens target strings and compounds autoregressive decoding steps and exposure bias.
+
+To avoid lengthening output sequences, the public VietTDR research implementation~\cite{viettdr} (cited here as a code repository rather than a peer-reviewed publication) predicts base character, modifier, and tone through \emph{parallel} heads on a shared autoregressive decoder. VietTDR additionally introduces summed triple input embeddings (\texttt{TripleEmbedding}), a row-biased \texttt{TonePriorAttention} branch, validity-constrained decoding over legal Vietnamese character triples, and a $-\log Z_{\text{valid}}$ training penalty. Development logs in that repository further illustrate that architectural gains between factorized and flat heads can narrow substantially as pretraining budget increases, underscoring the need for equal-budget, multi-seed controls. In our student design, we inherit only the parallel factorized head and validity-constrained composition, while retaining PARSeq's composed-character context embeddings and omitting extra attention branches so that capacity and training budget remain strictly matched to flat PARSeq-Ti baselines.
+
+\subsection{Knowledge Distillation for Text Recognition and Structured Outputs}
+
+Knowledge Distillation (KD)~\cite{hinton2015} transfers dark knowledge from a frozen teacher to a compact student via temperature-scaled KL divergence $\tau^2 \mathrm{KL}(p_T(\tau) \parallel p_S(\tau))$, where the $\tau^2$ factor preserves gradient scale relative to ground-truth cross-entropy without adding any inference-time cost.
+
+In text recognition, prior KD work has primarily focused on domain unification and multi-layer representation alignment rather than orthographic error breakdown under compression. \emph{Text Is Text}~\cite{textIsText2021} unifies scene-text and handwriting recognition from two domain-specialist teachers using four sequence-aware distillation objectives---character logits, character-localized hints, attention maps, and inter-position affinity---and also evaluates compact students. \emph{CLIP-OCR} (Symmetrical Linguistic Feature Distillation, SLFD)~\cite{clipOCR2023} distills visual and linguistic knowledge from frozen CLIP image and text encoders into a recognizer using symmetrical stage pairing, adaptive alignment modules (AAM/GAM), and linguistic consistency losses. Both approaches demonstrate that sequence distillation demands strict positional and contextual alignment across teacher and student, yet they introduce auxiliary feature-projection modules or external multimodal teachers and do not evaluate fine-grained base/modifier/tone degradation when downsizing or quantizing a recognizer for CPU deployment.
+
+For structured label spaces, Structural Knowledge Distillation~\cite{structuralKD2021} derives a tractable factorized KD objective using teacher substructure marginals $P_T(u)$ while retaining the student's global partition term $\log Z_S$, and demonstrates (Sect.~5.2) that applying temperature before versus after marginalization is not mathematically equivalent. Our Diacritic-Factorized Distillation (DFD) adapts this marginal-transfer principle from exponential NLP structures to Vietnamese character components (base, modifier, tone) projected from an unmodified full-vocabulary teacher via fixed binary matrices $M_x$. Crucially, because a 229-class Vietnamese character vocabulary already permits tractable joint KL, DFD is motivated by orthographic inductive bias rather than intractability; moreover, summing raw component-head marginal KL losses does not equal exact joint KL after valid-character normalization ($\log Z_{\text{valid}}$). This theoretical gap motivates our controlled ablation comparing marginal DFD directly against standard flat KD (\texttt{ti\_kd}), factorized training without KD (\texttt{ti\_factorized}), and joint KD on the same factorized head (\texttt{joint\_kd}) under shared PARSeq permutations and augmentations.
+
+\subsection{Quantization, CPU Efficiency, and Positioning of Vi-DFD}
+
+Post-training quantization (PTQ) maps floating-point weights and activations to 8-bit integers via affine scaling $q = \mathrm{clip}(\mathrm{round}(x/s) + z)$~\cite{jacob2018quant,nagel2021quant}, reducing memory footprint by up to $4\times$ and exploiting integer vector instructions on CPUs. As formalized by Nagel et al.~\cite{nagel2021quant}, dynamic INT8 quantization with per-channel weight scales avoids calibration-set sensitivity while computing activation ranges on the fly. In ONNX Runtime CPU deployment, however, dynamic INT8 targeting constant-weight \texttt{MatMul}/\texttt{Gemm} operators creates a pronounced architectural asymmetry: linear-dominated Vision Transformers (PARSeq) benefit strongly in both size and latency, whereas \texttt{Conv}/\texttt{LSTM}/\texttt{GRU}-dominated recognizers (CRNN, VietOCR) retain most parameters in FP32 mixed precision.
+
+\begin{table}[t]
+\centering
+\caption{Positioning of Vi-DFD relative to prior Vietnamese STR, distillation, and compression literature.}
+\label{tab:related_work_positioning}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Work} & \textbf{Diacritic Structure} & \textbf{Distillation Signal} & \textbf{Compression / INT8} & \textbf{Component ER} \\
+\midrule
+CRNN~\cite{shi2017crnn} / VietOCR~\cite{vietocr} & Flat charset & None & Not evaluated & No \\
+VinText~\cite{vintext2021} & Dict.\ / seq.\ decomp. & Visual--lexicon KL & Not evaluated & No \\
+PARSeq~\cite{parseq2022} & Flat charset (PLM) & None & S $\rightarrow$ Ti (FP32) & No \\
+VietTDR~\cite{viettdr} & Parallel 3 heads + mask & None (rec.\ only) & Not evaluated & Partial \\
+Text Is Text~\cite{textIsText2021} & Flat charset & Logit + hint/attn/aff. & Smaller student (FP32) & No \\
+CLIP-OCR (SLFD)~\cite{clipOCR2023} & Flat charset & CLIP vis.--ling.\ feat. & Not evaluated & No \\
+Structural KD~\cite{structuralKD2021} & NLP substructures & Marginal + $\log Z_S$ & Teacher $\rightarrow$ Student & N/A \\
+\midrule
+\textbf{Vi-DFD (Ours)} & \textbf{Parallel 3 heads + mask} & \textbf{Teacher marginals ($M_x$)} & \textbf{S $\rightarrow$ Ti + Dyn.\ INT8} & \textbf{Base/Mod/Tone + CI} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:related_work_positioning} summarizes the research gap addressed by this work. Prior studies have either focused on Vietnamese diacritic architectures without compression controls~\cite{vintext2021,viettdr}, developed general STR distillation without component-wise diacritic diagnostics or INT8 evaluation~\cite{textIsText2021,clipOCR2023}, or analyzed quantization independently of Vietnamese orthographic structure~\cite{jacob2018quant,nagel2021quant}. We bridge these lines through a controlled empirical study on frozen VinText splits that jointly quantifies base, modifier, and tone error shifts under both architectural downsizing and dynamic INT8 quantization (RQ1), and evaluates whether marginal diacritic distillation improves over equal-budget standard KD and factorized baselines under a unified single-session CPU ONNX benchmark (RQ2).
