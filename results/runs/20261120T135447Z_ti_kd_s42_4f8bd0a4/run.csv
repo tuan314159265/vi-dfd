@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261120T135447Z_ti_kd_s42_4f8bd0a4,E2,ti_kd,42,97604d777c509381eb4118564368b18a8504d4d6,1ea194e6cfc0c19d75e3ff12bb8f44fc7fc8078c6dfc7e604e9acfb294c68f53,completed,2026-11-20T13:54:47.070854+00:00,local,3.12.13,2.5.1+cu124,NVIDIA GeForce RTX 3060 Laptop GPU,

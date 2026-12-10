@@ -38,7 +38,7 @@ Validation was performed by the AMP trainer; E4 requires its own FP32 evaluation
 - Best Lightning `.ckpt` SHA-256: `e185cec4c1cb68d970a8cdd84e4c482ecd1dd4799c26a642f244117ad37bd609`.
 - Private handoff ZIP: `Vi-DFD_Task9_Teacher_E1_20261109.zip`, containing the best `.ckpt`, results, configs and checksums. Share the ZIP privately; it is excluded from Git.
 - The selected checkpoint filename uses zero-based epoch 17, corresponding to epoch 18 in the tables.
-- This provides the teacher portion of Task 12; the full E1 baseline comparison remains pending.
+- Final E1 numbers (validation 88.71%, test 84.60%, unseen_test 87.79%, scored with the shared `eval.py`) come from the re-score run recorded in [e1/teacher_s42_rescore_20261130/](e1/teacher_s42_rescore_20261130/) (`20261130T152315Z_teacher_s42_1887a4b1`, Colab T4, FP32). The 88.67% above is the AMP validation accuracy logged during training.
 
 ## Local artifacts
 
@@ -59,7 +59,7 @@ fingerprints before combining results produced independently on other machines.
 
 ## Scope
 
-This run fine-tunes the teacher and fixes a shared budget. Full E1 credibility
-comparisons with Ti, VietOCR and CRNN remain pending. Test and unseen-test accuracy
-have not been evaluated. Student/KD/DFD training and component error metrics are
-separate tasks. See [teacher instructions](TEACHER.md).
+This note records the teacher fine-tuning run (validation only). The comparison with Ti,
+VietOCR and CRNN is in [RESULTS_E1_BASELINES.md](RESULTS_E1_BASELINES.md); test and unseen-test
+accuracy come from the re-score run in [e1/teacher_s42_rescore_20261130/](e1/teacher_s42_rescore_20261130/).
+See [teacher instructions](TEACHER.md).

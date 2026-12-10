@@ -76,7 +76,7 @@ def run_student(config, repo, resume=None, smoke=False):
     if config["model"]["backbone"] != "parseq_tiny" or config.get("stage", "train") not in ("train", "tune"):
         raise ValueError("This entry point trains PARSeq-Ti students only (stage train or tune)")
     if (config.get("composition") or {}).get("validity_mask") is False:
-        raise ValueError("no_validity_mask trains exactly like full DFD (see docs/PROGRESS_VINH.md); "
+        raise ValueError("no_validity_mask trains exactly like full DFD (see docs/proposal/11); "
                          "reuse the ti_dfd checkpoint of the same seed and change only the decoding")
     seed_everything(config["seed"])
     table = DecompositionTable.from_characters()

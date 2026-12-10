@@ -6,7 +6,7 @@ Complete summary covering all **30 ONNX tasks** (15 checkpoints × 2 precisions:
 
 All 30 ONNX graphs, metadata JSONs, prediction CSVs, and latency JSONs are stored outside Git in `../onnx_artifacts/`. Scored run folders live outside Git in `../vi-dfd-onnx/results/runs/` (26 PARSeq runs) and `results/runs/` (4 baseline E6 runs), each evaluated on all 7,201 `test` and 10,068 `unseen_test` samples across all 4 subsets under Decision 4 metrics (`eval.py --predictions-dir`).
 
-All **30 CPU latency JSONs** were measured sequentially in one uninterrupted CPU session (`2026-12-01 15:40:05`–`15:43:16 +07:00`, span 3.2 min) using ONNX Runtime 1.20.1 (`CPUExecutionProvider`, batch 1, input `1×3×32×128`, 4 intra-op threads, 1 inter-op thread, sequential execution, 50 warm-up runs, median of 500 timed runs). File sizes below are reported in **MiB** (`bytes / 1024²`) for consistency with `docs/ONNX_PROGRESS.md`.
+All **30 CPU latency JSONs** were measured sequentially in one uninterrupted CPU session (`2026-12-01 15:40:05`–`15:43:16 +07:00`, span 3.2 min) using ONNX Runtime 1.20.1 (`CPUExecutionProvider`, batch 1, input `1×3×32×128`, 4 intra-op threads, 1 inter-op thread, sequential execution, 50 warm-up runs, median of 500 timed runs). File sizes below are reported in **MiB** (`bytes / 1024²`).
 
 ## Summary by variant (mean ± SD across 3 seeds; single-seed models reported as point values)
 

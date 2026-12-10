@@ -1,0 +1,10 @@
+$ /content/py312/bin/python eval.py --run-dir /content/rescore/20261119T055922Z_ti_ce_s43_10540ebb --checkpoint /content/rescore/20261119T055922Z_ti_ce_s43_10540ebb/checkpoints/best-epoch=17-validation_word_acc=0.8831.ckpt --device cuda
+test         all                n=7201   word_acc=0.8307 1-NED=0.9129 tone_er=0.0520
+test         diacritic_heavy    n=587    word_acc=0.8450 1-NED=0.9302 tone_er=0.0571
+test         small_crops        n=1545   word_acc=0.7515 1-NED=0.8907 tone_er=0.0417
+test         rare_combinations  n=24     word_acc=0.2917 1-NED=0.7213 tone_er=0.1728
+unseen_test  all                n=10068  word_acc=0.8593 1-NED=0.9409 tone_er=0.0273
+unseen_test  diacritic_heavy    n=776    word_acc=0.8570 1-NED=0.9524 tone_er=0.0304
+unseen_test  small_crops        n=1916   word_acc=0.7171 1-NED=0.8787 tone_er=0.0504
+unseen_test  rare_combinations  n=33     word_acc=0.2424 1-NED=0.7571 tone_er=0.1930
+Wrote /content/rescore/20261119T055922Z_ti_ce_s43_10540ebb/metrics.csv

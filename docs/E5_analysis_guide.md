@@ -103,7 +103,6 @@ Khi cài Google Drive for desktop ở chế độ **Stream files**, xác nhận 
 
 ```powershell
 cd D:\BTL_DL\vi-dfd
-python -m pytest tests/test_analyze_e5.py -q
 python scripts/analyze_e5.py --runs "G:\My Drive\BTL DL\runs" --output results\e5
 ```
 

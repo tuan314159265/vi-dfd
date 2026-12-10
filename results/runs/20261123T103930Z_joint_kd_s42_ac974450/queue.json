@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E3/joint_kd_s42.yaml",
+  "config_sha256": "3db16379482017911680db12ac1a0c85f96a4b2689a709744982c9ed8a09a886",
+  "commit": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261123T103930Z_joint_kd_s42_ac974450",
+  "tags": [
+    "exp-v2"
+  ],
+  "best_checkpoint": "best-epoch=16-validation_word_acc=0.8755.ckpt",
+  "word_acc_all": {
+    "test": 0.82919,
+    "unseen_test": 0.861343
+  },
+  "train_seconds": 2176.7,
+  "eval_seconds": 44.5,
+  "platform": "local",
+  "worker": "tuan-local-phase2",
+  "finished_utc": "2026-11-23T11:16:24.116272+00:00"
+}

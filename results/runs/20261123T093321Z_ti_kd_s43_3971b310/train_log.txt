@@ -1,0 +1,88 @@
+$ /home/tuan/Documents/School/261/DL/vi-dfd/.venv/bin/python train.py --config configs/runs/E2/ti_kd_s43.yaml --data-root /home/tuan/Documents/School/261/DL/datasets/vintext/tien_20261116 --teacher-checkpoint /home/tuan/Documents/School/261/DL/vi-dfd/results/runs/20261109T104440Z_teacher_s42_e478bc06/checkpoints/best-epoch=17-validation_word_acc=0.8867.ckpt
+WARNING: the teacher was trained on a different freeze_manifest.json; confirm the split assignments match before reporting results
+/home/tuan/Documents/School/261/DL/vi-dfd/.venv/lib/python3.12/site-packages/lightning_fabric/utilities/cloud_io.py:56: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+Using 16bit Automatic Mixed Precision (AMP)
+/home/tuan/Documents/School/261/DL/vi-dfd/.venv/lib/python3.12/site-packages/pytorch_lightning/plugins/precision/amp.py:55: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Run directory: /home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T093321Z_ti_kd_s43_3971b310
+Dataset audit: {'train': {'total': 23269, 'kept': 23267, 'unsupported': 2, 'too_long': 0, 'empty': 0}, 'validation': {'total': 2507, 'kept': 2507, 'unsupported': 0, 'too_long': 1, 'empty': 0}}
+You are using a CUDA device ('NVIDIA GeForce RTX 3060 Laptop GPU') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Missing logger folder: /home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T093321Z_ti_kd_s43_3971b310/lightning
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name  | Type   | Params
+---------------------------------
+0 | model | PARSeq | 6.1 M 
+---------------------------------
+6.1 M     Trainable params
+0         Non-trainable params
+6.1 M     Total params
+24.279    Total estimated model params size (MB)
+
+Epoch 1: validation=7.8979%, heavy=2.7322%, N=2507
+
+Epoch 2: validation=41.2844%, heavy=14.7541%, N=2507
+
+Epoch 3: validation=58.0375%, heavy=46.9945%, N=2507
+
+Epoch 4: validation=68.8871%, heavy=63.3880%, N=2507
+
+Epoch 5: validation=76.3462%, heavy=73.7705%, N=2507
+
+Epoch 6: validation=80.4547%, heavy=79.2350%, N=2507
+
+Epoch 7: validation=82.7284%, heavy=80.8743%, N=2507
+
+Epoch 8: validation=84.9621%, heavy=85.2459%, N=2507
+
+Epoch 9: validation=85.7998%, heavy=85.2459%, N=2507
+
+Epoch 10: validation=86.3582%, heavy=86.8852%, N=2507
+
+Epoch 11: validation=86.9565%, heavy=87.9781%, N=2507
+
+Epoch 12: validation=87.7942%, heavy=90.7104%, N=2507
+
+Epoch 13: validation=87.6346%, heavy=90.1639%, N=2507
+
+Epoch 14: validation=87.9138%, heavy=90.7104%, N=2507
+
+Epoch 15: validation=87.7942%, heavy=90.7104%, N=2507
+
+Epoch 16: validation=87.6745%, heavy=90.1639%, N=2507
+
+Epoch 17: validation=88.0335%, heavy=90.1639%, N=2507
+
+Epoch 18: validation=87.9138%, heavy=90.1639%, N=2507
+
+Epoch 19: validation=87.8740%, heavy=90.1639%, N=2507
+
+Epoch 20: validation=87.8341%, heavy=90.1639%, N=2507
+`Trainer.fit` stopped: `max_epochs=20` reached.
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "fc49d79d1b49171ca6e32c8cad92d2aff1d2f45ab52b4b9df677fa1bd09c00f7",
+  "best_checkpoint": "/home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T093321Z_ti_kd_s43_3971b310/checkpoints/best-epoch=16-validation_word_acc=0.8803.ckpt",
+  "best_validation_word_acc": 0.8803350329399109,
+  "global_steps": 7280,
+  "elapsed_seconds": 1898.374526727
+}

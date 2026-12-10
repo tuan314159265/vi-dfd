@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E2/ti_kd_s43.yaml",
+  "config_sha256": "7eb4db62b38cf98533f8dad7dbfb73cfe9a230f9d9015764d836643957a65a79",
+  "commit": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261123T093321Z_ti_kd_s43_3971b310",
+  "tags": [
+    "exp-v2"
+  ],
+  "best_checkpoint": "best-epoch=16-validation_word_acc=0.8803.ckpt",
+  "word_acc_all": {
+    "test": 0.832384,
+    "unseen_test": 0.857966
+  },
+  "train_seconds": 1910.0,
+  "eval_seconds": 39.8,
+  "platform": "local",
+  "worker": "tuan-local-phase2",
+  "finished_utc": "2026-11-23T10:05:42.068572+00:00"
+}

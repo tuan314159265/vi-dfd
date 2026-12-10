@@ -116,7 +116,7 @@ def load_frozen_teacher(checkpoint: str, table: DecompositionTable, **kwargs):
     expected = "".join(table.characters[1:])
     charset = teacher.hparams.get("charset_train")
     if charset != expected:
-        raise ValueError("Teacher charset_train is not the 228-character table order; see docs/PROGRESS_VINH.md")
+        raise ValueError("Teacher charset_train is not the 228-character table order; see docs/proposal/04")
     return teacher
 
 

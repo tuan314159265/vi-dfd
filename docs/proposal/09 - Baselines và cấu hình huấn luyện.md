@@ -38,7 +38,7 @@ VietOCR đã được pretrain trên dữ liệu tiếng Việt; cần công b�
 | Seeds | Teacher 1 seed | E2: 3 seed; các mục khác theo ma trận |
 | Hardware ban đầu | Một GPU khoảng 16 GB, ghi model thực tế | Theo tài nguyên từng người |
 
-Phương án tài nguyên đã trao đổi: **mỗi người ưu tiên Colab Free + Kaggle; AWS dự phòng khi không đủ compute/tiến độ**. Xem [17 - Tái lập và phân chia GPU](17%20-%20T%C3%A1i%20l%E1%BA%ADp%20v%C3%A0%20ph%C3%A2n%20chia%20GPU.md).
+Phương án tài nguyên đã trao đổi: **mỗi người ưu tiên Colab Free + Kaggle; AWS dự phòng khi không đủ compute/tiến độ**.
 
 ## Tuning trong E2
 
@@ -62,5 +62,3 @@ Phương án tài nguyên đã trao đổi: **mỗi người ưu tiên Colab Fre
 - Kết quả CSV kèm commit hash.
 - Seed cố định; quy ước dùng **42, 43, 44** cho run ba seed, **42** cho run một seed.
 - Ghi phiên bản phần mềm, model weights và dữ liệu; lưu đủ config/checkpoint/run metadata.
-
-Schema và ví dụ cấu hình ở [17 - Tái lập và phân chia GPU](17%20-%20T%C3%A1i%20l%E1%BA%ADp%20v%C3%A0%20ph%C3%A2n%20chia%20GPU.md).

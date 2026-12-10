@@ -1,0 +1,17 @@
+{
+  "evaluated_utc": "2026-11-20T02:58:00.010580+00:00",
+  "source": "/content/rescore/20261119T150523Z_ti_dfd_s42_b7bdb396/checkpoints/best-epoch=17-validation_word_acc=0.8564.ckpt",
+  "checkpoint_sha256": "73a885e784223cdb42a87f6637e14325e3cf23000400308c43a06ddc305f0a58",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "case_sensitive": false,
+  "precision": "fp32",
+  "validity_mask": true,
+  "splits": {
+    "validation": {
+      "lmdb": "/content/data/vintext/lmdb/val",
+      "lmdb_sha256": "e8648b1bdcd5fd36a7cd5c0a7439b05463917176960e72e0c148e76cc1e5a802",
+      "num_samples": 2507,
+      "labels_with_unknown_characters": 0
+    }
+  }
+}

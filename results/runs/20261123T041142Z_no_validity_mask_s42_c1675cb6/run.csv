@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261123T041142Z_no_validity_mask_s42_c1675cb6,E3,no_validity_mask,42,ec42394b57e7f3796c28a2a792f6c95d65ddfa98,54549a8fe2b87d7afbc73ccf5bac6f0b61df4828eb6df270e3add0b108527054,prepared,2026-11-23T04:11:42.193027+00:00,Linux,3.12.3,2.5.1+cu124,Tesla T4,data.root;data.vocab_path;data.split_manifest;data.subset_manifest;model.teacher_checkpoint

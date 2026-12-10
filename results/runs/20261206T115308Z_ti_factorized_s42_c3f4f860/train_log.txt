@@ -1,0 +1,104 @@
+$ /content/py312/bin/python train.py --config configs/runs/E5/ti_factorized_s42_fraction25.yaml --data-root /content/data/vintext
+Training subset: {'fraction': 0.25, 'seed': 42, 'rule': 'whole duplicate groups, sha256 order, ceil(fraction*images)', 'images': 270, 'images_total': 1080, 'crops': 5759, 'crops_before': 23267, 'image_ids_sha256': '914921fe4368cc5eee1b1d07103d12a39d9cfafea4b0cf5d07fa048b96fbaff7'}
+Downloading: "https://github.com/baudm/parseq/releases/download/v1.0.0/parseq_tiny-e7a21b54.pt" to /root/.cache/torch/hub/checkpoints/parseq_tiny-e7a21b54.pt
+
+  0%|          | 0.00/23.0M [00:00<?, ?B/s]
+ 44%|████▍     | 10.1M/23.0M [00:00<00:00, 37.6MB/s]
+ 87%|████████▋ | 20.1M/23.0M [00:00<00:00, 39.3MB/s]
+100%|██████████| 23.0M/23.0M [00:00<00:00, 42.8MB/s]
+/content/py312/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Using 16bit Automatic Mixed Precision (AMP)
+/content/py312/lib/python3.12/site-packages/pytorch_lightning/plugins/precision/amp.py:55: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Run directory: /content/vi-dfd/results/runs/20261206T115308Z_ti_factorized_s42_c3f4f860
+Dataset audit: {'train': {'total': 23269, 'kept': 23267, 'unsupported': 2, 'too_long': 0, 'empty': 0, 'subset': {'fraction': 0.25, 'seed': 42, 'rule': 'whole duplicate groups, sha256 order, ceil(fraction*images)', 'images': 270, 'images_total': 1080, 'crops': 5759, 'crops_before': 23267, 'image_ids_sha256': '914921fe4368cc5eee1b1d07103d12a39d9cfafea4b0cf5d07fa048b96fbaff7'}}, 'validation': {'total': 2507, 'kept': 2507, 'unsupported': 0, 'too_long': 1, 'empty': 0}}
+Missing logger folder: /content/vi-dfd/results/runs/20261206T115308Z_ti_factorized_s42_c3f4f860/lightning
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name  | Type   | Params
+---------------------------------
+0 | model | PARSeq | 6.0 M 
+---------------------------------
+6.0 M     Trainable params
+0         Non-trainable params
+6.0 M     Total params
+24.184    Total estimated model params size (MB)
+
+Epoch 1: validation=0.0000%, heavy=0.0000%, N=2507
+
+Epoch 2: validation=1.6354%, heavy=0.0000%, N=2507
+
+Epoch 3: validation=15.4767%, heavy=0.0000%, N=2507
+
+Epoch 4: validation=32.0702%, heavy=9.8361%, N=2507
+
+Epoch 5: validation=41.9226%, heavy=21.8579%, N=2507
+
+Epoch 6: validation=51.2166%, heavy=32.7869%, N=2507
+
+Epoch 7: validation=56.8807%, heavy=42.6230%, N=2507
+
+Epoch 8: validation=60.2712%, heavy=55.1913%, N=2507
+
+Epoch 9: validation=62.0662%, heavy=57.9235%, N=2507
+
+Epoch 10: validation=64.2202%, heavy=63.3880%, N=2507
+
+Epoch 11: validation=65.8157%, heavy=62.2951%, N=2507
+
+Epoch 12: validation=67.1320%, heavy=65.0273%, N=2507
+
+Epoch 13: validation=67.3714%, heavy=66.6667%, N=2507
+
+Epoch 14: validation=68.1292%, heavy=66.6667%, N=2507
+
+Epoch 15: validation=69.4057%, heavy=69.9454%, N=2507
+
+Epoch 16: validation=69.4057%, heavy=68.3060%, N=2507
+
+Epoch 17: validation=69.6849%, heavy=69.3989%, N=2507
+
+Epoch 18: validation=69.8843%, heavy=69.9454%, N=2507
+
+Epoch 19: validation=69.8843%, heavy=69.9454%, N=2507
+
+Epoch 20: validation=69.9641%, heavy=70.4918%, N=2507
+`Trainer.fit` stopped: `max_epochs=20` reached.
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0,
+    "subset": {
+      "fraction": 0.25,
+      "seed": 42,
+      "rule": "whole duplicate groups, sha256 order, ceil(fraction*images)",
+      "images": 270,
+      "images_total": 1080,
+      "crops": 5759,
+      "crops_before": 23267,
+      "image_ids_sha256": "914921fe4368cc5eee1b1d07103d12a39d9cfafea4b0cf5d07fa048b96fbaff7"
+    }
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "af5414ab5578e8fbba7eabdfaa034c74496216a0d84198dcecbbffe9bc284971",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261206T115308Z_ti_factorized_s42_c3f4f860/checkpoints/best-epoch=19-validation_word_acc=0.6996.ckpt",
+  "best_validation_word_acc": 0.6996409893035889,
+  "global_steps": 1800,
+  "elapsed_seconds": 650.075752211
+}

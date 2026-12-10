@@ -39,4 +39,4 @@ Không nhận factorized head là mới: thiết kế kế thừa VietTDR [3]. K
 
 Nhận dạng **ảnh crop từ**, chưa đánh giá hệ thống detection + recognition hoàn chỉnh. Teacher PARSeq-S, student PARSeq-Ti; FP32 và dynamic INT8; VinText là benchmark chính.
 
-Xem [02 - Nghiên cứu liên quan](02%20-%20Nghi%C3%AAn%20c%E1%BB%A9u%20li%C3%AAn%20quan.md), [06 - DFD và hàm mất mát](06%20-%20DFD%20v%C3%A0%20h%C3%A0m%20m%E1%BA%A5t%20m%C3%A1t.md) và [12 - Kết quả và giới hạn](12%20-%20K%E1%BA%BFt%20qu%E1%BA%A3%20v%C3%A0%20gi%E1%BB%9Bi%20h%E1%BA%A1n.md).
+Xem [02 - Nghiên cứu liên quan](02%20-%20Nghi%C3%AAn%20c%E1%BB%A9u%20li%C3%AAn%20quan.md) và [06 - DFD và hàm mất mát](06%20-%20DFD%20v%C3%A0%20h%C3%A0m%20m%E1%BA%A5t%20m%C3%A1t.md).

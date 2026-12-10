@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "best_checkpoint": "/home/tuan/Documents/School/261/DL/vi-dfd/results/runs/20261122T204604Z_crnn_s42_3daf107c/checkpoints/best-epoch=18-validation_word_acc=0.6330.pt",
+  "best_validation_word_acc": 0.6330275229357798,
+  "elapsed_seconds": 343.0704859010002
+}

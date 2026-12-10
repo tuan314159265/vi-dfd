@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "5f0c27bb8f2cc137a04bc884865f696c95aa03d3d8753ee1497b76fb5b25a476",
+  "best_checkpoint": "/home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T103930Z_joint_kd_s42_ac974450/checkpoints/best-epoch=16-validation_word_acc=0.8755.ckpt",
+  "best_validation_word_acc": 0.8755484819412231,
+  "global_steps": 7280,
+  "elapsed_seconds": 2167.300059993
+}

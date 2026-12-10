@@ -1,0 +1,29 @@
+ok        splits/freeze_manifest.json
+ok        splits/duplicates/cross_official_split_duplicates.csv
+ok        splits/duplicates/duplicate_groups.csv
+ok        splits/duplicates/phash_auto_pairs.csv
+ok        splits/duplicates/phash_report_pairs.csv
+ok        splits/duplicates/sha256_exact_pairs.csv
+ok        splits/duplicates/source_image_hashes.csv
+ok        splits/manifests/image_split_assignments.csv
+ok        splits/manifests/test.csv
+ok        splits/manifests/train.csv
+ok        splits/manifests/unseen_test.csv
+ok        splits/manifests/val.csv
+ok        splits/subsets/test_diacritic_heavy.csv
+ok        splits/subsets/test_rare_combinations.csv
+ok        splits/subsets/test_small_crops.csv
+ok        splits/subsets/train_diacritic_combination_counts.csv
+ok        splits/subsets/unseen_test_diacritic_heavy.csv
+ok        splits/subsets/unseen_test_rare_combinations.csv
+ok        splits/subsets/unseen_test_small_crops.csv
+ok        splits/subsets/val_diacritic_heavy.csv
+ok        splits/subsets/val_rare_combinations.csv
+ok        splits/subsets/val_small_crops.csv
+ok        lmdb/train/data.mdb
+ok        lmdb/val/data.mdb
+ok        lmdb/test/data.mdb
+ok        lmdb/unseen_test/data.mdb
+ok        teacher checkpoint
+
+27/27 files match the reference build

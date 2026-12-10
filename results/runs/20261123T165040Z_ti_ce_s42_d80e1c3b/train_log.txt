@@ -1,0 +1,98 @@
+$ /content/py312/bin/python train.py --config configs/runs/E5/ti_ce_s42_fraction50.yaml --data-root /content/data/vintext
+Training subset: {'fraction': 0.5, 'seed': 42, 'rule': 'whole duplicate groups, sha256 order, ceil(fraction*images)', 'images': 540, 'images_total': 1080, 'crops': 11587, 'crops_before': 23267, 'image_ids_sha256': '4ba5cdae90ba0a2ae421981db02dd590207e39aae606d82c8ff7697881947a98'}
+/content/py312/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Using 16bit Automatic Mixed Precision (AMP)
+/content/py312/lib/python3.12/site-packages/pytorch_lightning/plugins/precision/amp.py:55: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Run directory: /content/vi-dfd/results/runs/20261123T165040Z_ti_ce_s42_d80e1c3b
+Dataset audit: {'train': {'total': 23269, 'kept': 23267, 'unsupported': 2, 'too_long': 0, 'empty': 0, 'subset': {'fraction': 0.5, 'seed': 42, 'rule': 'whole duplicate groups, sha256 order, ceil(fraction*images)', 'images': 540, 'images_total': 1080, 'crops': 11587, 'crops_before': 23267, 'image_ids_sha256': '4ba5cdae90ba0a2ae421981db02dd590207e39aae606d82c8ff7697881947a98'}}, 'validation': {'total': 2507, 'kept': 2507, 'unsupported': 0, 'too_long': 1, 'empty': 0}}
+Missing logger folder: /content/vi-dfd/results/runs/20261123T165040Z_ti_ce_s42_d80e1c3b/lightning
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name  | Type   | Params
+---------------------------------
+0 | model | PARSeq | 6.1 M 
+---------------------------------
+6.1 M     Trainable params
+0         Non-trainable params
+6.1 M     Total params
+24.279    Total estimated model params size (MB)
+
+Epoch 1: validation=3.6298%, heavy=0.0000%, N=2507
+
+Epoch 2: validation=28.9589%, heavy=2.7322%, N=2507
+
+Epoch 3: validation=45.1536%, heavy=27.3224%, N=2507
+
+Epoch 4: validation=53.3706%, heavy=45.9016%, N=2507
+
+Epoch 5: validation=60.7898%, heavy=53.5519%, N=2507
+
+Epoch 6: validation=65.6562%, heavy=57.9235%, N=2507
+
+Epoch 7: validation=68.7675%, heavy=61.2022%, N=2507
+
+Epoch 8: validation=71.6793%, heavy=65.5738%, N=2507
+
+Epoch 9: validation=73.3147%, heavy=68.8525%, N=2507
+
+Epoch 10: validation=75.7479%, heavy=73.2240%, N=2507
+
+Epoch 11: validation=77.0243%, heavy=75.4098%, N=2507
+
+Epoch 12: validation=78.4603%, heavy=79.2350%, N=2507
+
+Epoch 13: validation=79.4974%, heavy=80.3279%, N=2507
+
+Epoch 14: validation=79.4575%, heavy=80.8743%, N=2507
+
+Epoch 15: validation=79.8963%, heavy=80.8743%, N=2507
+
+Epoch 16: validation=80.4547%, heavy=81.9672%, N=2507
+
+Epoch 17: validation=80.4148%, heavy=81.9672%, N=2507
+
+Epoch 18: validation=80.4547%, heavy=81.9672%, N=2507
+
+Epoch 19: validation=80.4547%, heavy=81.9672%, N=2507
+
+Epoch 20: validation=80.4148%, heavy=81.4208%, N=2507
+`Trainer.fit` stopped: `max_epochs=20` reached.
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0,
+    "subset": {
+      "fraction": 0.5,
+      "seed": 42,
+      "rule": "whole duplicate groups, sha256 order, ceil(fraction*images)",
+      "images": 540,
+      "images_total": 1080,
+      "crops": 11587,
+      "crops_before": 23267,
+      "image_ids_sha256": "4ba5cdae90ba0a2ae421981db02dd590207e39aae606d82c8ff7697881947a98"
+    }
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "901f48447a3ed86419b2a3d4869538ce461725234e2caaaba6d1f790af78da7d",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261123T165040Z_ti_ce_s42_d80e1c3b/checkpoints/best-epoch=15-validation_word_acc=0.8045.ckpt",
+  "best_validation_word_acc": 0.8045472502708435,
+  "global_steps": 3640,
+  "elapsed_seconds": 1161.5944256950002
+}

@@ -1,0 +1,23 @@
+{
+  "evaluated_utc": "2026-11-23T04:46:20.560674+00:00",
+  "source": "/content/vi-dfd/results/runs/20261123T040349Z_ti_dfd_s44_f422c7ea/checkpoints/best-epoch=16-validation_word_acc=0.8755.ckpt",
+  "checkpoint_sha256": "f4ddc42feced5b0cccfefa5a4d69abdcf6d2831b3d5d7d8be00428911d3b1b8e",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "case_sensitive": false,
+  "precision": "fp32",
+  "validity_mask": true,
+  "splits": {
+    "test": {
+      "lmdb": "/content/data/vintext/lmdb/test",
+      "lmdb_sha256": "56f30f3496f33ec1116274f1cf72c43faae1d645a087c135c1b44b112b4fe41f",
+      "num_samples": 7201,
+      "labels_with_unknown_characters": 0
+    },
+    "unseen_test": {
+      "lmdb": "/content/data/vintext/lmdb/unseen_test",
+      "lmdb_sha256": "c128a6ff4e3a9e25591f4c96a60392aea31570aa050cb1fa81c8221549f11419",
+      "num_samples": 10068,
+      "labels_with_unknown_characters": 0
+    }
+  }
+}

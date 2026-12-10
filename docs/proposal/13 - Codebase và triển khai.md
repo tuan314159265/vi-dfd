@@ -53,8 +53,6 @@ vi-dfd/
 - Lưu resolved YAML sau các CLI overrides cùng run artifacts.
 - Kết quả CSV bắt buộc có `run_id`, `seed`, `commit_hash` và config identity.
 
-Schema chi tiết và YAML minh họa: [17 - Tái lập và phân chia GPU](17%20-%20T%C3%A1i%20l%E1%BA%ADp%20v%C3%A0%20ph%C3%A2n%20chia%20GPU.md).
-
 ## Attribution và dữ liệu
 
 - Kiểm tra LICENSE/NOTICE PARSeq trước khi dùng.
@@ -78,4 +76,4 @@ Schema chi tiết và YAML minh họa: [17 - Tái lập và phân chia GPU](17%2
 - [ ] Có sample input/output được phép phân phối.
 - [ ] README mô tả limitations và attribution.
 
-Xem [04 - Phân rã ký tự tiếng Việt](04%20-%20Ph%C3%A2n%20r%C3%A3%20k%C3%BD%20t%E1%BB%B1%20ti%E1%BA%BFng%20Vi%E1%BB%87t.md), [08 - Chỉ số và benchmark](08%20-%20Ch%E1%BB%89%20s%E1%BB%91%20v%C3%A0%20benchmark.md), [15 - Rubric và checklist nộp bài](15%20-%20Rubric%20v%C3%A0%20checklist%20n%E1%BB%99p%20b%C3%A0i.md).
+Xem [04 - Phân rã ký tự tiếng Việt](04%20-%20Ph%C3%A2n%20r%C3%A3%20k%C3%BD%20t%E1%BB%B1%20ti%E1%BA%BFng%20Vi%E1%BB%87t.md), [08 - Chỉ số và benchmark](08%20-%20Ch%E1%BB%89%20s%E1%BB%91%20v%C3%A0%20benchmark.md).

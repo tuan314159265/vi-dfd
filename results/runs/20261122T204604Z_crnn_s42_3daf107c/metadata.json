@@ -1,0 +1,15 @@
+{
+  "run_id": "20261122T204604Z_crnn_s42_3daf107c",
+  "experiment": "E1",
+  "variant": "crnn",
+  "seed": 42,
+  "commit_hash": "4e05fbc0cec4c39765dcc5b5c54b7e46056589da",
+  "config_hash": "92b733325debd16c5d4450394cca8e894d68f68f484fe7663a745534ebe89da0",
+  "status": "completed",
+  "created_utc": "2026-11-22T20:46:04.142706+00:00",
+  "platform": "local",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "unresolved_fields": ""
+}

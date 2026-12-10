@@ -1,0 +1,4 @@
+{
+  "pretrained": false,
+  "architecture": "local CNN-2xBiLSTM256-CTC"
+}

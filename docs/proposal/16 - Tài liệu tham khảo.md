@@ -8,7 +8,7 @@ tags: [BTL, DeepLearning, OCR, Vi-DFD]
 
 [← Tổng quan BTL](00%20-%20T%E1%BB%95ng%20quan.md)
 
-Danh mục dưới đây chép lại thông tin từ proposal. Các nhãn “paper”, “repo”, “PDF” trong bản dán không chứa URL thực nên chưa thể chuyển thành link chính xác. Chưa kiểm chứng độc lập nội dung hoặc bibliographic metadata; cần bổ sung trước khi nộp.
+Danh mục dưới đây là danh sách tài liệu ở giai đoạn proposal. Danh mục tham khảo cuối cùng, đã kiểm tra metadata, nằm trong báo cáo.
 
 | ID | Reference theo bản gốc | Vai trò | Việc cần bổ sung |
 |---|---|---|---|

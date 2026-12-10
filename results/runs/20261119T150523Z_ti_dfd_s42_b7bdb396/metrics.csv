@@ -1,0 +1,2 @@
+run_id,commit_hash,config_hash,seed,split,subset,precision,num_words,word_acc,ned_score,base_er,modifier_er,tone_er,insertions,deletions,params,cpu_latency_ms,gpu_throughput,peak_memory_mb
+20261119T150523Z_ti_dfd_s42_b7bdb396,97604d777c509381eb4118564368b18a8504d4d6,4db2ce06a4af87bd8e308c3bb1bf433e93bfdddd53567a760af95622b217c445,42,validation,all,fp32,2507,0.856801,0.933584,0.037021,0.020615,0.027847,51,52,6045994,,,

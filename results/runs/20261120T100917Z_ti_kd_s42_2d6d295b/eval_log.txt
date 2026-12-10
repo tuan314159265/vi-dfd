@@ -1,0 +1,3 @@
+$ /home/tuan/Documents/School/261/DL/vi-dfd/.venv/bin/python eval.py --run-dir /home/tuan/Documents/School/261/DL/vi-dfd/results/runs/20261120T100917Z_ti_kd_s42_2d6d295b --checkpoint /home/tuan/Documents/School/261/DL/vi-dfd/results/runs/20261120T100917Z_ti_kd_s42_2d6d295b/checkpoints/best-epoch=11-validation_word_acc=0.8755.ckpt --device cuda
+validation   all                n=2507   word_acc=0.8755 1-NED=0.9416 tone_er=0.0249
+Wrote /home/tuan/Documents/School/261/DL/vi-dfd/results/runs/20261120T100917Z_ti_kd_s42_2d6d295b/metrics.csv

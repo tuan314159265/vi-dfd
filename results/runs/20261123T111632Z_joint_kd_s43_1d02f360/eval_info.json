@@ -1,0 +1,23 @@
+{
+  "evaluated_utc": "2026-11-23T11:54:31.318450+00:00",
+  "source": "/home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T111632Z_joint_kd_s43_1d02f360/checkpoints/best-epoch=13-validation_word_acc=0.8771.ckpt",
+  "checkpoint_sha256": "8f54999a6bf2c66cebce0fb9a9d93a9c44951207dae328d1a2a4e18bbd1070ba",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "case_sensitive": false,
+  "precision": "fp32",
+  "validity_mask": true,
+  "splits": {
+    "test": {
+      "lmdb": "/home/tuan/Documents/School/261/DL/datasets/vintext/tien_20261116/lmdb/test",
+      "lmdb_sha256": "56f30f3496f33ec1116274f1cf72c43faae1d645a087c135c1b44b112b4fe41f",
+      "num_samples": 7201,
+      "labels_with_unknown_characters": 0
+    },
+    "unseen_test": {
+      "lmdb": "/home/tuan/Documents/School/261/DL/datasets/vintext/tien_20261116/lmdb/unseen_test",
+      "lmdb_sha256": "c128a6ff4e3a9e25591f4c96a60392aea31570aa050cb1fa81c8221549f11419",
+      "num_samples": 10068,
+      "labels_with_unknown_characters": 0
+    }
+  }
+}

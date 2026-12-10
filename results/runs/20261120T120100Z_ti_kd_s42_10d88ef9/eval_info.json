@@ -1,0 +1,17 @@
+{
+  "evaluated_utc": "2026-11-20T12:22:49.191359+00:00",
+  "source": "/home/tuan/Documents/School/261/DL/vi-dfd/results/runs/20261120T120100Z_ti_kd_s42_10d88ef9/checkpoints/best-epoch=17-validation_word_acc=0.8775.ckpt",
+  "checkpoint_sha256": "597882dfdfab89f9145807cd8ee7c861b51e20bac09000d89495afe5af536e05",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "case_sensitive": false,
+  "precision": "fp32",
+  "validity_mask": true,
+  "splits": {
+    "validation": {
+      "lmdb": "/home/tuan/Documents/School/261/DL/datasets/vintext/tien_20261116/lmdb/val",
+      "lmdb_sha256": "e8648b1bdcd5fd36a7cd5c0a7439b05463917176960e72e0c148e76cc1e5a802",
+      "num_samples": 2507,
+      "labels_with_unknown_characters": 0
+    }
+  }
+}

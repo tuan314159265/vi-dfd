@@ -1,0 +1,20 @@
+{
+  "config_path": "configs/tuning_runs/E2/ti_kd_tau1_lam0.5.yaml",
+  "config_sha256": "a9c6489bbdd89c93850d41b02424c8a090438b4c8a614ad98137a6fd904122c1",
+  "commit": "97604d777c509381eb4118564368b18a8504d4d6",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261120T100917Z_ti_kd_s42_2d6d295b",
+  "tags": [
+    "exp-v1"
+  ],
+  "best_checkpoint": "best-epoch=11-validation_word_acc=0.8755.ckpt",
+  "word_acc_all": {
+    "validation": 0.875548
+  },
+  "train_seconds": 1432.2,
+  "eval_seconds": 10.1,
+  "platform": "local",
+  "worker": "cachyos-x3636-abb104",
+  "finished_utc": "2026-11-20T10:33:13.526126+00:00"
+}

@@ -1,0 +1,3 @@
+$ /content/py312/bin/python eval.py --run-dir /content/rescore/20261119T135316Z_ti_dfd_s42_e9f45665 --checkpoint /content/rescore/20261119T135316Z_ti_dfd_s42_e9f45665/checkpoints/best-epoch=16-validation_word_acc=0.8771.ckpt --device cuda
+validation   all                n=2507   word_acc=0.8775 1-NED=0.9433 tone_er=0.0254
+Wrote /content/rescore/20261119T135316Z_ti_dfd_s42_e9f45665/metrics.csv

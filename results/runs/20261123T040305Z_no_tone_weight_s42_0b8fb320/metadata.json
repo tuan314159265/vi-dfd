@@ -1,0 +1,15 @@
+{
+  "run_id": "20261123T040305Z_no_tone_weight_s42_0b8fb320",
+  "experiment": "E3",
+  "variant": "no_tone_weight",
+  "seed": 42,
+  "commit_hash": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "config_hash": "5da7200141943656deef8fa78c05401e89a6eee872ecce8e8697e0d43b36a01f",
+  "status": "completed",
+  "created_utc": "2026-11-23T04:03:05.607199+00:00",
+  "platform": "colab",
+  "python_version": "3.12.3",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "Tesla T4",
+  "unresolved_fields": ""
+}

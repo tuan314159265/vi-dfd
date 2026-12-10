@@ -1,0 +1,15 @@
+{
+  "run_id": "20261120T095439Z_ti_factorized_s43_26cb3a19",
+  "experiment": "E2",
+  "variant": "ti_factorized",
+  "seed": 43,
+  "commit_hash": "97604d777c509381eb4118564368b18a8504d4d6",
+  "config_hash": "8c459d94084efc156a5159382003da1d70e0697b8c0ae5a09ff62f451de466cf",
+  "status": "completed",
+  "created_utc": "2026-11-20T09:54:39.678387+00:00",
+  "platform": "colab",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "Tesla T4",
+  "unresolved_fields": ""
+}

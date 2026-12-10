@@ -1,0 +1,15 @@
+{
+  "run_id": "20261123T115518Z_joint_kd_s44_032c8759",
+  "experiment": "E3",
+  "variant": "joint_kd",
+  "seed": 44,
+  "commit_hash": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "config_hash": "18efe879c1d159df6e9cf489d075d3859877b69c8324c32e66cd282fdb4819aa",
+  "status": "completed",
+  "created_utc": "2026-11-23T11:55:18.076328+00:00",
+  "platform": "local",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "unresolved_fields": ""
+}

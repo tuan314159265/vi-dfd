@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E3/no_tone_weight_s42.yaml",
+  "config_sha256": "ca5af4b43bb2bc3f607375a915b50214ac498542d65dd20665640ea5b21b6dc0",
+  "commit": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261123T040305Z_no_tone_weight_s42_0b8fb320",
+  "tags": [
+    "exp-v2"
+  ],
+  "best_checkpoint": "best-epoch=16-validation_word_acc=0.8748.ckpt",
+  "word_acc_all": {
+    "test": 0.829885,
+    "unseen_test": 0.859952
+  },
+  "train_seconds": 2727.0,
+  "eval_seconds": 47.7,
+  "platform": "colab",
+  "worker": "vinh-acc1-369f",
+  "finished_utc": "2026-11-23T04:49:05.940034+00:00"
+}

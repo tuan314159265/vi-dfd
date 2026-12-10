@@ -20,4 +20,4 @@ python bench/predict_onnx.py --model <model.onnx> --data-root <data> --output <p
 - Runtime: ONNX Runtime CPU, batch 1, 4 intra-op threads, 1 inter-op thread, sequential execution, 50 warmup calls, median of 500 timed calls on a fixed preprocessed input tensor.
 - Scope: timing measures the full fixed-horizon ONNX graph and excludes image preprocessing and string decoding. Record fixed-horizon timing in result tables; do not compare directly to early-stop native PyTorch timings or claim interactive end-to-end latency.
 - Single-session requirement: all models compared in E6 latency tables must be measured under the same convention, hardware, and uninterrupted session.
-- Coverage: this pipeline supports PARSeq teacher and student checkpoints (26/26 E4/E6 tasks completed; see [docs/ONNX_PROGRESS.md](../docs/ONNX_PROGRESS.md)). Baseline CRNN/VietOCR ONNX exports and GPU throughput benchmarks are not implemented here.
+- Coverage: this pipeline supports PARSeq teacher and student checkpoints (30 ONNX models exported; see [docs/RESULTS_E6_ONNX.md](../docs/RESULTS_E6_ONNX.md)). Baseline CRNN/VietOCR ONNX exports and GPU throughput benchmarks are not implemented here.

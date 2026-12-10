@@ -1,0 +1,22 @@
+{
+  "config_path": "configs/runs/E2/ti_ce_s43.yaml",
+  "config_sha256": "92744bbbf8d2bc7a5d16100ba6db2fdc8facfb3fa63321b8effb8145ac59b1cc",
+  "commit": "97604d777c509381eb4118564368b18a8504d4d6",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261119T055922Z_ti_ce_s43_10540ebb",
+  "tags": [
+    "exp-v1"
+  ],
+  "best_checkpoint": "best-epoch=17-validation_word_acc=0.8831.ckpt",
+  "word_acc_all": {
+    "test": 0.830718,
+    "unseen_test": 0.859257
+  },
+  "train_seconds": null,
+  "eval_seconds": 43.0,
+  "platform": "Linux",
+  "worker": "vinh-acc2-ed1c",
+  "finished_utc": "2026-11-20T02:53:00.988418+00:00",
+  "rescored_from": "/content/drive/MyDrive/BTL DL/runs_rescue/20261119T055922Z_ti_ce_s43_10540ebb"
+}
