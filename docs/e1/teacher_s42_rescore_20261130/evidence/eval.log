@@ -1,0 +1,19 @@
+$ /content/py312/bin/python eval.py --config configs/runs/E1/teacher_s42.yaml --checkpoint /content/teacher/best-epoch=17-validation_word_acc=0.8867.ckpt --data-root /content/data/vintext/lmdb --subset-dir /content/data/vintext/splits/subsets --splits validation test unseen_test --device cuda
+exit 0
+
+--- stdout
+validation   all                n=2507   word_acc=0.8871 1-NED=0.9461 tone_er=0.0131
+validation   diacritic_heavy    n=183    word_acc=0.9180 1-NED=0.9720 tone_er=0.0129
+validation   small_crops        n=489    word_acc=0.7689 1-NED=0.8886 tone_er=0.0244
+validation   rare_combinations  n=6      word_acc=0.6667 1-NED=0.8833 tone_er=0.1111
+test         all                n=7201   word_acc=0.8460 1-NED=0.9195 tone_er=0.0220
+test         diacritic_heavy    n=587    word_acc=0.8467 1-NED=0.9326 tone_er=0.0257
+test         small_crops        n=1545   word_acc=0.7754 1-NED=0.9029 tone_er=0.0261
+test         rare_combinations  n=24     word_acc=0.5417 1-NED=0.8363 tone_er=0.0988
+unseen_test  all                n=10068  word_acc=0.8779 1-NED=0.9479 tone_er=0.0153
+unseen_test  diacritic_heavy    n=776    word_acc=0.8724 1-NED=0.9555 tone_er=0.0233
+unseen_test  small_crops        n=1916   word_acc=0.7589 1-NED=0.8973 tone_er=0.0273
+unseen_test  rare_combinations  n=33     word_acc=0.6061 1-NED=0.8530 tone_er=0.0965
+Wrote /content/vi-dfd/results/runs/20261130T152315Z_teacher_s42_1887a4b1/metrics.csv
+
+--- stderr

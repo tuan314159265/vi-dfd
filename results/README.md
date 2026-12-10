@@ -1,6 +1,6 @@
 # Results
 
-Generated run directories are ignored by Git. No experiment has been completed.
+Generated run directories are ignored by Git. All experiments are finished; the aggregated E2/E3 tables are in `summary/summary.md` and the run folders used are listed in `summary/runs_used.csv`.
 
 `train.py --prepare-run` creates `results/runs/<run_id>/` with:
 

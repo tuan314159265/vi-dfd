@@ -75,7 +75,7 @@ vi-dfd/
 ├── results/                 # documented CSV schema; generated artifacts ignored by Git
 ├── tests/
 ├── scripts/                 # run queue, evaluation, analysis (E2/E4/E5/E7) and consistency checks
-├── docs/                    # artifact checklist, implementation tasks, proposal notes
+├── docs/                    # experiment plan, per-experiment result notes, proposal notes
 ├── notebooks/
 │   ├── 01_overview_dataset.ipynb
 │   ├── 02_crop_vintext.ipynb
@@ -176,10 +176,10 @@ The **word-crop notebook** implements this pipeline:
 4. Apply quadrilateral perspective warp, retaining approximately **10% vertical margin**.
 5. Save individual word crops and `metadata.csv` with `source_split`, `image_id`, crop path, transcript, and original word height (the notebook currently uses the column name `split` for the original split).
 
-The current local output root for downstream work is:
+Downstream steps read from the notebook output root (called `<DATA_ROOT>` below):
 
 ```text
-D:/BTL_DL/processed/vintext_notebook/
+<workspace>/processed/vintext_notebook/
 ```
 
 Do **not** resize all crops to a fixed PARSeq input size at this stage unless the training data-loader protocol calls for it. Verify crop quality and the recorded error log before exporting final LMDBs.
@@ -271,9 +271,8 @@ LMDB is a local key-value database; **no MySQL/PostgreSQL server is needed**. Th
 ## Experiments and reproducibility
 
 - Main student seeds: **42, 43, 44**; one-seed diagnostics use **42**.
-- `configs/run_manifest.csv` enumerates planned jobs; no job is marked completed.
-- Epochs, batch size, learning rate, vocabulary and dataset paths remain `null` until E1/data preparation.
-- KD values in templates are candidates, not validation-selected hyperparameters.
+- `configs/run_manifest.csv` enumerates every run config of E1–E7; the runs actually used in the paper are listed in `results/summary/runs_used.csv`.
+- Hyperparameters were selected on validation only (12 trials each for DFD and standard KD) and are locked in `configs/locked_hyperparameters.json`; `scripts/summarize_results.py` refuses main runs that differ from it.
 - Teacher/student must receive identical augmentation, permutation and ground-truth context.
 - Use one frozen teacher checkpoint for the main KD comparison.
 - Each member prioritizes Colab Free + Kaggle. AWS is the fallback if compute/time is insufficient.
@@ -281,7 +280,6 @@ LMDB is a local key-value database; **no MySQL/PostgreSQL server is needed**. Th
 - Do not concurrently append to a shared CSV from independent notebooks; collect per-run files first.
 
 Detailed experiment notes are in [docs/proposal/00 - Tổng quan.md](docs/proposal/00%20-%20Tổng%20quan.md).  
-[Artifact checklist](docs/ARTIFACT_CHECKLIST.md) maps every path in the supplied tree.  
 [Implementation tasks](docs/IMPLEMENTATION.md) distinguish working utilities from pending research code.
 
 ## Reproducing data, checkpoints, experiments, and demo
@@ -301,7 +299,7 @@ Detailed experiment notes are in [docs/proposal/00 - Tổng quan.md](docs/propos
   git -C ~/.cache/vi-dfd/vietocr checkout fe8c3a7fc714aec57ab81cec844eb3adf0c1636c
   ```
   Pretrained `vgg_seq2seq.pth` is downloaded automatically from `https://vocr.vn/data/vietocr/vgg_seq2seq.pth` and verified against SHA-256 `0921503a41375a0584268e23ef3d414ea478a8fe8777865c7745d38f2d0bc5db` (see [docs/BASELINES.md](docs/BASELINES.md)).
-- **Trained checkpoints & ONNX exports:** Stored in the team's private artifact storage (`BTL DL/runs/` and `BTL DL/onnx_e4_e6/`), never committed to Git. To reproduce from scratch, train the teacher first, then student runs under `configs/runs/E2/`–`E5/`.
+- **Trained checkpoints & ONNX exports:** Not committed to Git (about 3 GB). [CHECKPOINTS.md](CHECKPOINTS.md) lists the Google Drive link, run ID and file name of every checkpoint reported in the paper (teacher, CRNN, VietOCR, all E2/E3/E5 students) and of the ONNX FP32/INT8 exports. To reproduce from scratch, train the teacher first, then student runs under `configs/runs/E2/`–`E5/`.
 
 ### 2. Core training, evaluation, and ONNX commands
 
@@ -319,6 +317,16 @@ python bench/export_onnx.py --checkpoint <BEST_CKPT> --output <OUT>/ti_dfd_s42_f
 python bench/quantize.py --input <OUT>/ti_dfd_s42_fp32.onnx --output <OUT>/ti_dfd_s42_int8.onnx
 python bench/latency.py --model <OUT>/ti_dfd_s42_int8.onnx --output <OUT>/ti_dfd_s42_int8_dynamic_latency.json
 ```
+
+### Re-creating the E2/E3 tables from the run records
+
+Every run folder (`resolved.yaml`, `metadata.json`, `environment.txt`, `data_identity.json`, per-epoch `validation.csv`, final `metrics.csv`, logs) stores the commit hash, config hash, seed, GPU and data fingerprints. Given those folders under `results/runs/`, the E2/E3 tables and paired verdicts of the paper are rebuilt with:
+
+```bash
+python scripts/summarize_results.py --runs results/runs --out results/summary
+```
+
+The committed output is `results/summary/summary.md` (with `runs_used.csv`). E4, E5 and E7 analyses use `scripts/analyze_e4.py`, `scripts/analyze_e5.py` and `scripts/analyze_e7.py` (guides in `docs/`).
 
 ### 3. Running the CPU demo (FastAPI + Docker)
 
@@ -368,7 +376,7 @@ Example response:
 
 Store datasets outside this repo and configure their paths. Do not commit VinText images, word crops, pretrained weights or checkpoints. Verify dataset terms before use; this README points users to the original source rather than redistributing data.
 
-The vocabulary has **229 classes: 228 characters + EOS** (94 printable ASCII + 134 Vietnamese letters). Check it against the data with `python scripts/check_vocab_coverage.py results/eda/tables/04_character_vocabulary.csv`.
+The vocabulary has **229 classes: 228 characters + EOS** (94 printable ASCII + 134 Vietnamese letters). Check it against the data with `python scripts/check_vocab_coverage.py <EDA_OUTPUT>/tables/04_character_vocabulary.csv` (the CSV is written by `notebooks/03_EDA.ipynb`).
 
 ## Attribution
 

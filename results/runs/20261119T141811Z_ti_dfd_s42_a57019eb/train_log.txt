@@ -1,0 +1,100 @@
+$ /content/py312/bin/python train.py --config configs/tuning_runs/E2/ti_dfd_tau4_lam0.5_wt2.yaml --data-root /content/data/vintext --teacher-checkpoint /content/teacher/best-epoch=17-validation_word_acc=0.8867.ckpt
+WARNING: the teacher was trained on a different freeze_manifest.json; confirm the split assignments match before reporting results
+Downloading: "https://github.com/baudm/parseq/releases/download/v1.0.0/parseq_tiny-e7a21b54.pt" to /root/.cache/torch/hub/checkpoints/parseq_tiny-e7a21b54.pt
+
+  0%|          | 0.00/23.0M [00:00<?, ?B/s]
+ 20%|██        | 4.62M/23.0M [00:00<00:00, 48.2MB/s]
+ 44%|████▍     | 10.1M/23.0M [00:00<00:00, 39.7MB/s]
+ 61%|██████▏   | 14.1M/23.0M [00:00<00:00, 33.5MB/s]
+ 76%|███████▌  | 17.5M/23.0M [00:00<00:00, 31.8MB/s]
+ 99%|█████████▉| 22.8M/23.0M [00:00<00:00, 38.6MB/s]
+100%|██████████| 23.0M/23.0M [00:00<00:00, 37.6MB/s]
+/content/py312/lib/python3.12/site-packages/lightning_fabric/utilities/cloud_io.py:56: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+/content/py312/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Using 16bit Automatic Mixed Precision (AMP)
+/content/py312/lib/python3.12/site-packages/pytorch_lightning/plugins/precision/amp.py:55: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Run directory: /content/vi-dfd/results/runs/20261119T141811Z_ti_dfd_s42_a57019eb
+Dataset audit: {'train': {'total': 23269, 'kept': 23267, 'unsupported': 2, 'too_long': 0, 'empty': 0}, 'validation': {'total': 2507, 'kept': 2507, 'unsupported': 0, 'too_long': 1, 'empty': 0}}
+Missing logger folder: /content/vi-dfd/results/runs/20261119T141811Z_ti_dfd_s42_a57019eb/lightning
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name  | Type   | Params
+---------------------------------
+0 | model | PARSeq | 6.0 M 
+---------------------------------
+6.0 M     Trainable params
+0         Non-trainable params
+6.0 M     Total params
+24.184    Total estimated model params size (MB)
+/content/py312/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:224: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+
+Epoch 1: validation=0.0000%, heavy=0.0000%, N=2507
+
+Epoch 2: validation=9.4934%, heavy=0.0000%, N=2507
+
+Epoch 3: validation=48.3446%, heavy=31.6940%, N=2507
+
+Epoch 4: validation=63.7016%, heavy=59.0164%, N=2507
+
+Epoch 5: validation=73.5142%, heavy=71.0383%, N=2507
+
+Epoch 6: validation=78.4204%, heavy=80.3279%, N=2507
+
+Epoch 7: validation=81.7312%, heavy=84.1530%, N=2507
+
+Epoch 8: validation=83.8851%, heavy=85.2459%, N=2507
+
+Epoch 9: validation=84.6031%, heavy=85.2459%, N=2507
+
+Epoch 10: validation=85.3610%, heavy=86.3388%, N=2507
+
+Epoch 11: validation=85.6003%, heavy=87.4317%, N=2507
+
+Epoch 12: validation=85.6003%, heavy=86.8852%, N=2507
+
+Epoch 13: validation=85.9194%, heavy=86.8852%, N=2507
+
+Epoch 14: validation=86.1986%, heavy=87.4317%, N=2507
+
+Epoch 15: validation=86.1986%, heavy=86.3388%, N=2507
+
+Epoch 16: validation=86.3981%, heavy=86.8852%, N=2507
+
+Epoch 17: validation=86.3981%, heavy=87.9781%, N=2507
+
+Epoch 18: validation=86.3183%, heavy=87.4317%, N=2507
+
+Epoch 19: validation=86.3183%, heavy=87.4317%, N=2507
+
+Epoch 20: validation=86.3183%, heavy=87.4317%, N=2507
+`Trainer.fit` stopped: `max_epochs=20` reached.
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "847c7e6b2f62cf9ca319f4b3bd5445c26e7eb1d382353c4f4df323a0b7c05e36",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261119T141811Z_ti_dfd_s42_a57019eb/checkpoints/best-epoch=15-validation_word_acc=0.8640.ckpt",
+  "best_validation_word_acc": 0.8639808297157288,
+  "global_steps": 7280,
+  "elapsed_seconds": 2641.354990934
+}

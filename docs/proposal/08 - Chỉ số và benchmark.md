@@ -55,4 +55,4 @@ Decision rules đầy đủ ở [10 - Kế hoạch thí nghiệm E1-E7](10%20-%2
 
 Throughput ở batch 64; peak memory; accuracy-vs-latency plot. Cần ghi phần cứng thực tế của từng lần đo và thống nhất scope đo của các recognizer.
 
-Xem [07 - Dữ liệu và protocol](07%20-%20D%E1%BB%AF%20li%E1%BB%87u%20v%C3%A0%20protocol.md), [10 - Kế hoạch thí nghiệm E1-E7](10%20-%20K%E1%BA%BF%20ho%E1%BA%A1ch%20th%C3%AD%20nghi%E1%BB%87m%20E1-E7.md), [12 - Kết quả và giới hạn](12%20-%20K%E1%BA%BFt%20qu%E1%BA%A3%20v%C3%A0%20gi%E1%BB%9Bi%20h%E1%BA%A1n.md).
+Xem [07 - Dữ liệu và protocol](07%20-%20D%E1%BB%AF%20li%E1%BB%87u%20v%C3%A0%20protocol.md), [10 - Kế hoạch thí nghiệm E1-E7](10%20-%20K%E1%BA%BF%20ho%E1%BA%A1ch%20th%C3%AD%20nghi%E1%BB%87m%20E1-E7.md).

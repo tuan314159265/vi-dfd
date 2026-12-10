@@ -1,0 +1,10 @@
+$ /content/py312/bin/python eval.py --run-dir /content/vi-dfd/results/runs/20261123T040349Z_ti_dfd_s44_f422c7ea --checkpoint /content/vi-dfd/results/runs/20261123T040349Z_ti_dfd_s44_f422c7ea/checkpoints/best-epoch=16-validation_word_acc=0.8755.ckpt --device cuda --data-root /content/data/vintext/lmdb --subset-dir /content/data/vintext/splits/subsets
+test         all                n=7201   word_acc=0.8267 1-NED=0.9110 tone_er=0.0222
+test         diacritic_heavy    n=587    word_acc=0.8365 1-NED=0.9258 tone_er=0.0249
+test         small_crops        n=1545   word_acc=0.7236 1-NED=0.8791 tone_er=0.0317
+test         rare_combinations  n=24     word_acc=0.5833 1-NED=0.8363 tone_er=0.0864
+unseen_test  all                n=10068  word_acc=0.8592 1-NED=0.9401 tone_er=0.0170
+unseen_test  diacritic_heavy    n=776    word_acc=0.8582 1-NED=0.9469 tone_er=0.0239
+unseen_test  small_crops        n=1916   word_acc=0.7067 1-NED=0.8725 tone_er=0.0331
+unseen_test  rare_combinations  n=33     word_acc=0.6364 1-NED=0.8530 tone_er=0.0877
+Wrote /content/vi-dfd/results/runs/20261123T040349Z_ti_dfd_s44_f422c7ea/metrics.csv

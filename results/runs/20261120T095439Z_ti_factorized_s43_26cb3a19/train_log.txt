@@ -1,0 +1,94 @@
+$ /content/py312/bin/python train.py --config configs/runs/E2/ti_factorized_s43.yaml --data-root /content/data/vintext
+Downloading: "https://github.com/baudm/parseq/releases/download/v1.0.0/parseq_tiny-e7a21b54.pt" to /root/.cache/torch/hub/checkpoints/parseq_tiny-e7a21b54.pt
+
+  0%|          | 0.00/23.0M [00:00<?, ?B/s]
+ 21%|██        | 4.88M/23.0M [00:00<00:00, 49.8MB/s]
+ 42%|████▏     | 9.62M/23.0M [00:00<00:00, 49.4MB/s]
+ 62%|██████▏   | 14.4M/23.0M [00:00<00:00, 48.4MB/s]
+100%|██████████| 23.0M/23.0M [00:00<00:00, 62.4MB/s]
+/content/py312/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Using 16bit Automatic Mixed Precision (AMP)
+/content/py312/lib/python3.12/site-packages/pytorch_lightning/plugins/precision/amp.py:55: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Run directory: /content/vi-dfd/results/runs/20261120T095439Z_ti_factorized_s43_26cb3a19
+Dataset audit: {'train': {'total': 23269, 'kept': 23267, 'unsupported': 2, 'too_long': 0, 'empty': 0}, 'validation': {'total': 2507, 'kept': 2507, 'unsupported': 0, 'too_long': 1, 'empty': 0}}
+Missing logger folder: /content/vi-dfd/results/runs/20261120T095439Z_ti_factorized_s43_26cb3a19/lightning
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name  | Type   | Params
+---------------------------------
+0 | model | PARSeq | 6.0 M 
+---------------------------------
+6.0 M     Trainable params
+0         Non-trainable params
+6.0 M     Total params
+24.184    Total estimated model params size (MB)
+
+Epoch 1: validation=0.0798%, heavy=0.0000%, N=2507
+
+Epoch 2: validation=47.2278%, heavy=37.7049%, N=2507
+
+Epoch 3: validation=68.7276%, heavy=65.5738%, N=2507
+
+Epoch 4: validation=76.3462%, heavy=76.5027%, N=2507
+
+Epoch 5: validation=82.0104%, heavy=83.6066%, N=2507
+
+Epoch 6: validation=84.2441%, heavy=85.7923%, N=2507
+
+Epoch 7: validation=86.3981%, heavy=87.9781%, N=2507
+
+Epoch 8: validation=87.1560%, heavy=88.5246%, N=2507
+
+Epoch 9: validation=87.1560%, heavy=89.6175%, N=2507
+
+Epoch 10: validation=86.9166%, heavy=89.6175%, N=2507
+
+Epoch 11: validation=87.4751%, heavy=87.4317%, N=2507
+
+Epoch 12: validation=87.2357%, heavy=89.0710%, N=2507
+
+Epoch 13: validation=87.6745%, heavy=90.7104%, N=2507
+
+Epoch 14: validation=87.5947%, heavy=89.0710%, N=2507
+
+Epoch 15: validation=87.5150%, heavy=89.0710%, N=2507
+
+Epoch 16: validation=87.5947%, heavy=89.0710%, N=2507
+
+Epoch 17: validation=87.3554%, heavy=89.6175%, N=2507
+
+Epoch 18: validation=87.5548%, heavy=89.6175%, N=2507
+
+Epoch 19: validation=87.4751%, heavy=89.6175%, N=2507
+
+Epoch 20: validation=87.5150%, heavy=89.6175%, N=2507
+`Trainer.fit` stopped: `max_epochs=20` reached.
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "8c459d94084efc156a5159382003da1d70e0697b8c0ae5a09ff62f451de466cf",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261120T095439Z_ti_factorized_s43_26cb3a19/checkpoints/best-epoch=12-validation_word_acc=0.8767.ckpt",
+  "best_validation_word_acc": 0.8767451047897339,
+  "global_steps": 7280,
+  "elapsed_seconds": 2044.091646256
+}

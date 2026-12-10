@@ -15,20 +15,15 @@
 - Shared batch 64 / 20 epochs, verified with a CUDA memory probe; see `configs/training_budget.yaml`.
 - Completed-run verification and a compact teacher weight export; see `docs/TEACHER.md`.
 
-## Pending, in implementation order
+## Completed after the scaffold
 
-1. Compare the locally reproduced frozen manifests with Tiến's originals before combining results.
-2. Implement/run remaining E1 baselines and assess teacher credibility on validation.
-3. ~~Implement shared metrics with Levenshtein alignment, denominators and test cases.~~ Metrics by Task 10 (`dfd/metrics.py`); evaluation pipeline in `eval.py`.
-4. ~~Implement factorized torch head and valid-character log-probability composition.~~ Done (`dfd/heads.py`).
-5. ~~Implement standard KD and DFD with shared permutations/contexts and masked loss.~~ Done
-   (`dfd/distill.py`, `dfd/parseq_kd.py`); wiring `DistilledPARSeq` into the student training entry point is next.
-6. ~~Finalize equal tuning budget before E2~~ (done: 12 trials each, `scripts/e2_tuning.py`); then run seeds 42/43/44.
-7. Run E3 priority ablations, paired FP32/INT8 E4, and generalization E5.
-8. Implement/export ONNX, benchmark on one machine (E6), analyze validation errors (E7).
-9. Implement `/recognize`, final CPU dependencies and the demo Docker image.
-
-Teacher, student training (`dfd/student.py`) and `eval.py` are implemented. The CPU demo in `serve/` implements `/health` and `/recognize` on exported ONNX models.
+- Frozen manifests reproduced and checked against the reference build (`docs/TEACHER_SPLIT_VERIFICATION.md`).
+- E1 baselines (CRNN, VietOCR) and teacher credibility check (`docs/RESULTS_E1_BASELINES.md`, `docs/RESULTS_E1_TEACHER.md`).
+- Shared metrics (`dfd/metrics.py`) and evaluation pipeline (`eval.py`).
+- Factorized head (`dfd/heads.py`), standard KD and DFD with shared permutations (`dfd/distill.py`, `dfd/parseq_kd.py`, `dfd/student.py`).
+- Equal tuning budget (12 trials each, `scripts/e2_tuning.py`), locked settings, E2 seeds 42/43/44.
+- E3 ablations, E4 FP32/INT8 bootstrap, E5 subsets and reduced data, E6 ONNX CPU benchmark, E7 error analysis (`bench/`, `scripts/analyze_e4.py`, `scripts/analyze_e5.py`, `scripts/analyze_e7.py`).
+- CPU demo with `/health` and `/recognize` on exported ONNX models (`serve/`).
 
 ## Decisions made
 

@@ -1,0 +1,15 @@
+{
+  "run_id": "20261123T171236Z_ti_dfd_s42_e48a9b74",
+  "experiment": "E5",
+  "variant": "ti_dfd",
+  "seed": 42,
+  "commit_hash": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "config_hash": "1f3c58eba43602fb9c82ead4030ec56cdd15d2a3028a12548605182d874a919e",
+  "status": "completed",
+  "created_utc": "2026-11-23T17:12:36.410991+00:00",
+  "platform": "colab",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "Tesla T4",
+  "unresolved_fields": ""
+}

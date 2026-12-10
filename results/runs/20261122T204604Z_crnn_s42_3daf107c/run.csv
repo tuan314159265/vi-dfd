@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261122T204604Z_crnn_s42_3daf107c,E1,crnn,42,4e05fbc0cec4c39765dcc5b5c54b7e46056589da,92b733325debd16c5d4450394cca8e894d68f68f484fe7663a745534ebe89da0,prepared,2026-11-22T20:46:04.142706+00:00,local,3.12.13,2.5.1+cu124,NVIDIA GeForce RTX 3060 Laptop GPU,

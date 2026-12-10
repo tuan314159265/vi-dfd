@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "e16bc0d110e1e2140e6b0e94f4d1bbabfd17fd28f2bc47796f4daf4271d293ab",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261119T063924Z_ti_factorized_s42_51534591/checkpoints/best-epoch=16-validation_word_acc=0.8696.ckpt",
+  "best_validation_word_acc": 0.8695651888847351,
+  "global_steps": 7280,
+  "elapsed_seconds": 2083.0183460199996
+}

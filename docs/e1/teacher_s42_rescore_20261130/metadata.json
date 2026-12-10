@@ -1,0 +1,15 @@
+{
+  "run_id": "20261130T152315Z_teacher_s42_1887a4b1",
+  "experiment": "E1",
+  "variant": "teacher",
+  "seed": 42,
+  "commit_hash": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "config_hash": "8e74b8ea1195f33e3a870b596b2aa233cfad7ae88e12e8dafab0edf65880511d",
+  "status": "prepared",
+  "created_utc": "2026-11-30T15:23:15.507720+00:00",
+  "platform": "colab",
+  "python_version": "3.12.3",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "Tesla T4",
+  "unresolved_fields": "data.root"
+}

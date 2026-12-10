@@ -1,0 +1,15 @@
+{
+  "run_id": "20261122T205156Z_vietocr_s42_b0682572",
+  "experiment": "E1",
+  "variant": "vietocr",
+  "seed": 42,
+  "commit_hash": "4e05fbc0cec4c39765dcc5b5c54b7e46056589da",
+  "config_hash": "8f8d8469a3397ada72952aa4888e3349aa17d47c861541f30a47ab2855aff6fb",
+  "status": "completed",
+  "created_utc": "2026-11-22T20:51:56.544411+00:00",
+  "platform": "local",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "unresolved_fields": ""
+}

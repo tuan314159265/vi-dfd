@@ -1,0 +1,15 @@
+{
+  "run_id": "20261120T131650Z_ti_kd_s42_98cb7d00",
+  "experiment": "E2",
+  "variant": "ti_kd",
+  "seed": 42,
+  "commit_hash": "97604d777c509381eb4118564368b18a8504d4d6",
+  "config_hash": "d02a7d3e15584f9094df7f7033301fd47a97f2bcc4a95626aaaaa631e1705233",
+  "status": "completed",
+  "created_utc": "2026-11-20T13:16:50.255740+00:00",
+  "platform": "local",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "unresolved_fields": ""
+}

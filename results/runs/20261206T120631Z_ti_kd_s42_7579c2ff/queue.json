@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E5/ti_kd_s42_fraction25.yaml",
+  "config_sha256": "215843f4a711f390922a1e536657d57655d7404192f898caa7fb52a33042e8fa",
+  "commit": "b6f6cb44e68513aa1ffb27fff65bee532097eba0",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261206T120631Z_ti_kd_s42_7579c2ff",
+  "tags": [
+    "exp-v2-e5-ablation"
+  ],
+  "best_checkpoint": "best-epoch=17-validation_word_acc=0.5995.ckpt",
+  "word_acc_all": {
+    "test": 0.559506,
+    "unseen_test": 0.578367
+  },
+  "train_seconds": 756.8,
+  "eval_seconds": 48.5,
+  "platform": "colab",
+  "worker": "tien-e5-ablation-f6e7",
+  "finished_utc": "2026-12-06T12:19:45.039525+00:00"
+}

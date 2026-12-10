@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261122T205156Z_vietocr_s42_b0682572,E1,vietocr,42,4e05fbc0cec4c39765dcc5b5c54b7e46056589da,8f8d8469a3397ada72952aa4888e3349aa17d47c861541f30a47ab2855aff6fb,prepared,2026-11-22T20:51:56.544411+00:00,local,3.12.13,2.5.1+cu124,NVIDIA GeForce RTX 3060 Laptop GPU,

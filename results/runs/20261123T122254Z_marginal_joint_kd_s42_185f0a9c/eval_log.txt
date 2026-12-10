@@ -1,0 +1,10 @@
+$ /home/tuan/Documents/School/261/DL/vi-dfd/.venv/bin/python eval.py --run-dir /home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T122254Z_marginal_joint_kd_s42_185f0a9c --checkpoint /home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T122254Z_marginal_joint_kd_s42_185f0a9c/checkpoints/best-epoch=12-validation_word_acc=0.8720.ckpt --device cuda --data-root /home/tuan/Documents/School/261/DL/datasets/vintext/tien_20261116/lmdb --subset-dir /home/tuan/Documents/School/261/DL/datasets/vintext/tien_20261116/splits/subsets
+test         all                n=7201   word_acc=0.8277 1-NED=0.9109 tone_er=0.0240
+test         diacritic_heavy    n=587    word_acc=0.8433 1-NED=0.9290 tone_er=0.0274
+test         small_crops        n=1545   word_acc=0.7262 1-NED=0.8802 tone_er=0.0322
+test         rare_combinations  n=24     word_acc=0.7083 1-NED=0.8863 tone_er=0.0741
+unseen_test  all                n=10068  word_acc=0.8594 1-NED=0.9407 tone_er=0.0164
+unseen_test  diacritic_heavy    n=776    word_acc=0.8595 1-NED=0.9497 tone_er=0.0226
+unseen_test  small_crops        n=1916   word_acc=0.7098 1-NED=0.8730 tone_er=0.0317
+unseen_test  rare_combinations  n=33     word_acc=0.7879 1-NED=0.9061 tone_er=0.0526
+Wrote /home/tuan/Documents/School/261/DL/vi-dfd-exp-v2/results/runs/20261123T122254Z_marginal_joint_kd_s42_185f0a9c/metrics.csv

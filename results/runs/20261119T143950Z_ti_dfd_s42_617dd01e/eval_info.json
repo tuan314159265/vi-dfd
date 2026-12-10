@@ -1,0 +1,29 @@
+{
+  "evaluated_utc": "2026-11-23T04:10:00.430038+00:00",
+  "source": "/content/rescore/20261119T143950Z_ti_dfd_s42_617dd01e/checkpoints/best-epoch=16-validation_word_acc=0.8708.ckpt",
+  "checkpoint_sha256": "ae77bd3d65420325efa225b08006a5bf144d93ff2de621eb7cf6a537ee1d5c90",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "case_sensitive": false,
+  "precision": "fp32",
+  "validity_mask": true,
+  "splits": {
+    "validation": {
+      "lmdb": "/content/data/vintext/lmdb/val",
+      "lmdb_sha256": "e8648b1bdcd5fd36a7cd5c0a7439b05463917176960e72e0c148e76cc1e5a802",
+      "num_samples": 2507,
+      "labels_with_unknown_characters": 0
+    },
+    "test": {
+      "lmdb": "/content/data/vintext/lmdb/test",
+      "lmdb_sha256": "56f30f3496f33ec1116274f1cf72c43faae1d645a087c135c1b44b112b4fe41f",
+      "num_samples": 7201,
+      "labels_with_unknown_characters": 0
+    },
+    "unseen_test": {
+      "lmdb": "/content/data/vintext/lmdb/unseen_test",
+      "lmdb_sha256": "c128a6ff4e3a9e25591f4c96a60392aea31570aa050cb1fa81c8221549f11419",
+      "num_samples": 10068,
+      "labels_with_unknown_characters": 0
+    }
+  }
+}

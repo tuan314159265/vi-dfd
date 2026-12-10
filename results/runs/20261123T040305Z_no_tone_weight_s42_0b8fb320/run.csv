@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261123T040305Z_no_tone_weight_s42_0b8fb320,E3,no_tone_weight,42,ec42394b57e7f3796c28a2a792f6c95d65ddfa98,5da7200141943656deef8fa78c05401e89a6eee872ecce8e8697e0d43b36a01f,completed,2026-11-23T04:03:05.607199+00:00,colab,3.12.3,2.5.1+cu124,Tesla T4,

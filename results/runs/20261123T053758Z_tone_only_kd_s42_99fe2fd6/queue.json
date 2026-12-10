@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E3/tone_only_kd_s42.yaml",
+  "config_sha256": "154448144735a8df57974891b602a8f9f470d74b493a61d9534ea7e979de0858",
+  "commit": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261123T053758Z_tone_only_kd_s42_99fe2fd6",
+  "tags": [
+    "exp-v2"
+  ],
+  "best_checkpoint": "best-epoch=18-validation_word_acc=0.8763.ckpt",
+  "word_acc_all": {
+    "test": 0.827941,
+    "unseen_test": 0.856476
+  },
+  "train_seconds": 2668.4,
+  "eval_seconds": 45.5,
+  "platform": "colab",
+  "worker": "vinh-acc1-369f",
+  "finished_utc": "2026-11-23T06:23:02.044276+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "20261123T122254Z_marginal_joint_kd_s42_185f0a9c",
+  "experiment": "E3",
+  "variant": "marginal_joint_kd",
+  "seed": 42,
+  "commit_hash": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "config_hash": "0dde93c01e6af89e66a9458f0593acb439b4ef8a09e3ddb626a75d4aebe8f223",
+  "status": "completed",
+  "created_utc": "2026-11-23T12:22:54.950916+00:00",
+  "platform": "local",
+  "python_version": "3.12.13",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "unresolved_fields": ""
+}

@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/tuning_runs/E2/ti_dfd_tau2_lam0.5_wt2.yaml",
+  "config_sha256": "a030c6b4defaa4f2719d7fe41e3250fd88623bff241420b119455e081be1b140",
+  "commit": "97604d777c509381eb4118564368b18a8504d4d6",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261119T141733Z_ti_dfd_s42_6ddea583",
+  "tags": [
+    "exp-v1"
+  ],
+  "best_checkpoint": "best-epoch=17-validation_word_acc=0.8751.ckpt",
+  "word_acc_all": {
+    "validation": 0.87515
+  },
+  "train_seconds": null,
+  "eval_seconds": 11.8,
+  "platform": "colab",
+  "worker": "vinh-acc2-ed1c",
+  "finished_utc": "2026-11-20T02:55:36.206961+00:00",
+  "rescored_from": "/content/drive/MyDrive/BTL DL/runs_rescue/20261119T141733Z_ti_dfd_s42_6ddea583"
+}

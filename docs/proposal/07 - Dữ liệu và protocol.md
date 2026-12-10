@@ -60,4 +60,4 @@ Nếu phát hiện duplicate group cắt qua official split, cần ghi rõ cách
 
 Có thể dùng SynthTIGER tạo 0.5–1M crop tiếng Việt, tập trung tổ hợp hiếm. Nếu phải bổ sung pretraining sau E1, áp dụng và ghi rõ ngân sách tương ứng cho các baseline để giữ so sánh công bằng.
 
-Xem [09 - Baselines và cấu hình huấn luyện](09%20-%20Baselines%20v%C3%A0%20c%E1%BA%A5u%20h%C3%ACnh%20hu%E1%BA%A5n%20luy%E1%BB%87n.md), [10 - Kế hoạch thí nghiệm E1-E7](10%20-%20K%E1%BA%BF%20ho%E1%BA%A1ch%20th%C3%AD%20nghi%E1%BB%87m%20E1-E7.md), [14 - Tiến độ và rủi ro](14%20-%20Ti%E1%BA%BFn%20%C4%91%E1%BB%99%20v%C3%A0%20r%E1%BB%A7i%20ro.md).
+Xem [09 - Baselines và cấu hình huấn luyện](09%20-%20Baselines%20v%C3%A0%20c%E1%BA%A5u%20h%C3%ACnh%20hu%E1%BA%A5n%20luy%E1%BB%87n.md), [10 - Kế hoạch thí nghiệm E1-E7](10%20-%20K%E1%BA%BF%20ho%E1%BA%A1ch%20th%C3%AD%20nghi%E1%BB%87m%20E1-E7.md).

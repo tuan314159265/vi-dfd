@@ -1,0 +1,15 @@
+{
+  "run_id": "20261123T041142Z_no_validity_mask_s42_c1675cb6",
+  "experiment": "E3",
+  "variant": "no_validity_mask",
+  "seed": 42,
+  "commit_hash": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "config_hash": "54549a8fe2b87d7afbc73ccf5bac6f0b61df4828eb6df270e3add0b108527054",
+  "status": "prepared",
+  "created_utc": "2026-11-23T04:11:42.193027+00:00",
+  "platform": "Linux",
+  "python_version": "3.12.3",
+  "torch_version": "2.5.1+cu124",
+  "gpu": "Tesla T4",
+  "unresolved_fields": "data.root;data.vocab_path;data.split_manifest;data.subset_manifest;model.teacher_checkpoint"
+}

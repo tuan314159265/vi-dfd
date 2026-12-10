@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E2/ti_dfd_s44.yaml",
+  "config_sha256": "01dcc11063cf819b758d0011fe6b94666cab12c59aae3982b2da0aa330b9a80a",
+  "commit": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261123T040349Z_ti_dfd_s44_f422c7ea",
+  "tags": [
+    "exp-v2"
+  ],
+  "best_checkpoint": "best-epoch=16-validation_word_acc=0.8755.ckpt",
+  "word_acc_all": {
+    "test": 0.826691,
+    "unseen_test": 0.859158
+  },
+  "train_seconds": 2560.8,
+  "eval_seconds": 45.2,
+  "platform": "colab",
+  "worker": "vinh-acc2-46c5",
+  "finished_utc": "2026-11-23T04:47:01.657748+00:00"
+}

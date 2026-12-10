@@ -1,0 +1,39 @@
+{
+  "freeze_sha256": "77a40829740d5e51cac1568dd2f8c46e02ad289c42465f31a63fda2235971ec8",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "word_crop_counts": {
+    "train": 23269,
+    "val": 2507,
+    "test": 7201,
+    "unseen_test": 10068
+  },
+  "lmdb_sha256": {
+    "train": "af658c68e81f2eafddbe82898ac117f829df787198c961422ac70c35b77a7246",
+    "val": "e8648b1bdcd5fd36a7cd5c0a7439b05463917176960e72e0c148e76cc1e5a802"
+  },
+  "teacher_checkpoint_sha256": "e185cec4c1cb68d970a8cdd84e4c482ecd1dd4799c26a642f244117ad37bd609",
+  "teacher_data_identity": {
+    "freeze_sha256": "63f1e1ca4e7c3a800ade2b89b7e60861fb70cf0dcb8e7fda81187cea80a28669",
+    "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+    "preparation": {
+      "source_archive_sha256": "6469e51cb73740441873b4e991809a26ac21e48cf47f05ae53d8ac97c3443692",
+      "crop_notebook_source_sha256": "c88b844d541eb86bb3a7ad530d9a0ab70e16435a53f4305a61538a0274d70fa1",
+      "split_notebook_source_sha256": "6bf641ef2183a966b560021f7c577f9e4f515c5a23ad9e974b62656dffe80a0a",
+      "commit_hash": "b51a8c2d2117e71d5cbd04601a0acb04e52adcb6",
+      "word_crop_counts": {
+        "train": 23269,
+        "val": 2507,
+        "test": 7201,
+        "unseen_test": 10068
+      },
+      "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+      "lmdb_sha256": {
+        "train": "1e8b69a09baf1bde0d3beb69a293fc2cba7d1b3c0d31ed3ea9b217f27ec0d9cc",
+        "val": "cfb97b9982846f219f3e9d96d43661bd803903c3b91b305c5b650bb8c46efdc6",
+        "test": "87ab3f8a37768c0e1661919700217a5f8af8502611b74ee14da612d6e9e9040a",
+        "unseen_test": "182cd7b302f07c36abb467dda2dd02614d3c94844988076a30854745fc1290cc"
+      }
+    }
+  },
+  "teacher_same_freeze_manifest": false
+}

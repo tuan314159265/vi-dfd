@@ -1,0 +1,102 @@
+$ /content/py312/bin/python train.py --config configs/runs/E5/ti_dfd_s42_fraction25.yaml --data-root /content/data/vintext --teacher-checkpoint /content/teacher/best-epoch=17-validation_word_acc=0.8867.ckpt
+WARNING: the teacher was trained on a different freeze_manifest.json; confirm the split assignments match before reporting results
+Training subset: {'fraction': 0.25, 'seed': 42, 'rule': 'whole duplicate groups, sha256 order, ceil(fraction*images)', 'images': 270, 'images_total': 1080, 'crops': 5759, 'crops_before': 23267, 'image_ids_sha256': '914921fe4368cc5eee1b1d07103d12a39d9cfafea4b0cf5d07fa048b96fbaff7'}
+/content/py312/lib/python3.12/site-packages/lightning_fabric/utilities/cloud_io.py:56: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+/content/py312/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Using 16bit Automatic Mixed Precision (AMP)
+/content/py312/lib/python3.12/site-packages/pytorch_lightning/plugins/precision/amp.py:55: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Run directory: /content/vi-dfd/results/runs/20261123T171236Z_ti_dfd_s42_e48a9b74
+Dataset audit: {'train': {'total': 23269, 'kept': 23267, 'unsupported': 2, 'too_long': 0, 'empty': 0, 'subset': {'fraction': 0.25, 'seed': 42, 'rule': 'whole duplicate groups, sha256 order, ceil(fraction*images)', 'images': 270, 'images_total': 1080, 'crops': 5759, 'crops_before': 23267, 'image_ids_sha256': '914921fe4368cc5eee1b1d07103d12a39d9cfafea4b0cf5d07fa048b96fbaff7'}}, 'validation': {'total': 2507, 'kept': 2507, 'unsupported': 0, 'too_long': 1, 'empty': 0}}
+Missing logger folder: /content/vi-dfd/results/runs/20261123T171236Z_ti_dfd_s42_e48a9b74/lightning
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+
+  | Name  | Type   | Params
+---------------------------------
+0 | model | PARSeq | 6.0 M 
+---------------------------------
+6.0 M     Trainable params
+0         Non-trainable params
+6.0 M     Total params
+24.184    Total estimated model params size (MB)
+/content/py312/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:224: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+
+Epoch 1: validation=0.0000%, heavy=0.0000%, N=2507
+
+Epoch 2: validation=0.8377%, heavy=0.0000%, N=2507
+
+Epoch 3: validation=10.9294%, heavy=0.0000%, N=2507
+
+Epoch 4: validation=29.8763%, heavy=4.3716%, N=2507
+
+Epoch 5: validation=42.9597%, heavy=19.6721%, N=2507
+
+Epoch 6: validation=54.6071%, heavy=34.9727%, N=2507
+
+Epoch 7: validation=59.9122%, heavy=52.4590%, N=2507
+
+Epoch 8: validation=63.3426%, heavy=60.6557%, N=2507
+
+Epoch 9: validation=66.2146%, heavy=62.2951%, N=2507
+
+Epoch 10: validation=68.2888%, heavy=66.1202%, N=2507
+
+Epoch 11: validation=70.4428%, heavy=73.2240%, N=2507
+
+Epoch 12: validation=71.7591%, heavy=76.5027%, N=2507
+
+Epoch 13: validation=72.7563%, heavy=77.5956%, N=2507
+
+Epoch 14: validation=73.3546%, heavy=78.1421%, N=2507
+
+Epoch 15: validation=74.0726%, heavy=78.6885%, N=2507
+
+Epoch 16: validation=74.4715%, heavy=78.1421%, N=2507
+
+Epoch 17: validation=74.7507%, heavy=78.6885%, N=2507
+
+Epoch 18: validation=74.8704%, heavy=78.6885%, N=2507
+
+Epoch 19: validation=74.9501%, heavy=78.6885%, N=2507
+
+Epoch 20: validation=74.9900%, heavy=78.6885%, N=2507
+`Trainer.fit` stopped: `max_epochs=20` reached.
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0,
+    "subset": {
+      "fraction": 0.25,
+      "seed": 42,
+      "rule": "whole duplicate groups, sha256 order, ceil(fraction*images)",
+      "images": 270,
+      "images_total": 1080,
+      "crops": 5759,
+      "crops_before": 23267,
+      "image_ids_sha256": "914921fe4368cc5eee1b1d07103d12a39d9cfafea4b0cf5d07fa048b96fbaff7"
+    }
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "1f3c58eba43602fb9c82ead4030ec56cdd15d2a3028a12548605182d874a919e",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261123T171236Z_ti_dfd_s42_e48a9b74/checkpoints/best-epoch=19-validation_word_acc=0.7499.ckpt",
+  "best_validation_word_acc": 0.7499002814292908,
+  "global_steps": 1800,
+  "elapsed_seconds": 799.0868761340002
+}

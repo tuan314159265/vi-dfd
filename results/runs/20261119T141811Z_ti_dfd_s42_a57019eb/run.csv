@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261119T141811Z_ti_dfd_s42_a57019eb,E2,ti_dfd,42,97604d777c509381eb4118564368b18a8504d4d6,847c7e6b2f62cf9ca319f4b3bd5445c26e7eb1d382353c4f4df323a0b7c05e36,completed,2026-11-19T14:18:11.455178+00:00,colab,3.12.3,2.5.1+cu124,Tesla T4,

@@ -1,16 +1,16 @@
 # Kế hoạch chạy thí nghiệm E1–E7
 
-Cập nhật 18/11/2026. Đóng băng thí nghiệm ngày **27/11/2026**. File này là nơi chốt chung: chạy thí nghiệm nào, chạy bằng lệnh gì, ai code, ai chạy. Mọi số liệu đưa vào báo cáo phải đến từ các run làm đúng theo file này.
+Kế hoạch gốc ngày 18/11/2026 (đóng băng thí nghiệm 27/11/2026); các mục 1, 4, 5 và 7 vẫn là quy trình đã dùng, mục 6 đã rút gọn. Tất cả run đã hoàn tất, kết quả cuối ở `results/summary/summary.md` và báo cáo. File này là nơi chốt chung: chạy thí nghiệm nào, chạy bằng lệnh gì, ai code, ai chạy. Mọi số liệu đưa vào báo cáo phải đến từ các run làm đúng theo file này.
 
 ## 1. Tóm tắt
 
 | | Số run train mới | Ghi chú |
 |---|---|---|
-| E1 baseline | 2 | Teacher đã xong (Tuấn, 09/11). `ti_ce` dùng lại run `ti_ce` seed 42 của E2. Còn VietOCR và CRNN |
+| E1 baseline | 2 | Teacher, VietOCR và CRNN đã xong. `ti_ce` dùng lại run `ti_ce` seed 42 của E2 |
 | E2 tuning | 24 | 12 trial DFD + 12 trial KD thường, seed 42, chọn bằng validation |
 | E2 chạy chính | 10 | 4 student × 3 seed = 12. `ti_kd` và `ti_dfd` seed 42 dùng lại trial tốt nhất của tuning |
 | E3 ablation | 8 | `no_validity_mask` và temperature sweep không cần train (xem mục 4) |
-| E5 ít dữ liệu | 4 | `ti_ce`, `ti_dfd` với 25% và 50% dữ liệu train |
+| E5 ít dữ liệu | 4 (+2) | `ti_ce`, `ti_dfd` với 25% và 50% dữ liệu train; sau đó thêm `ti_kd`, `ti_factorized` với 25% (6 run, xem `CHECKPOINTS.md`) |
 | E4, E6, E7 | 0 | Chỉ chấm điểm, xuất ONNX, đo độ trễ, phân tích lỗi trên checkpoint đã có |
 | **Tổng** | **48** | |
 
@@ -91,9 +91,9 @@ python eval.py --run-dir $RUN --checkpoint $RUN/checkpoints/best-*.ckpt --device
 
 | Run | Lệnh / config | Ghi chú |
 |---|---|---|
-| Teacher | Đã xong. Chấm lại chính thức: `eval.py --config configs/runs/E1/teacher_s42.yaml --checkpoint "$TEACHER" --data-root $DATA/lmdb --subset-dir $DATA/splits/subsets --splits validation test unseen_test` | Số đối chiếu đã có trong `docs/PROGRESS_VINH.md` |
+| Teacher | Đã xong. Chấm lại chính thức: `eval.py --config configs/runs/E1/teacher_s42.yaml --checkpoint "$TEACHER" --data-root $DATA/lmdb --subset-dir $DATA/splits/subsets --splits validation test unseen_test` | Số đối chiếu: `docs/RESULTS_E1_TEACHER.md` |
 | `ti_ce` | Dùng lại run E2 `ti_ce_s42`, chấm thêm `--splits validation` | Không train riêng |
-| VietOCR, CRNN | Chưa có code train. Xuất dự đoán ra `<dir>/<split>.csv`, rồi `eval.py --config configs/runs/E1/vietocr_s42.yaml --predictions-dir <dir> ...` | Task 12 |
+| VietOCR, CRNN | Đã xong. Train bằng `train.py --config configs/runs/E1/{vietocr,crnn}_s42.yaml`, chấm test/unseen_test bằng `scripts/eval_baseline.py --run-dir <run>` (xem `docs/BASELINES.md`) | `docs/RESULTS_E1_BASELINES.md` |
 
 ### E2 giai đoạn 1: tuning (24 run, seed 42)
 
@@ -174,46 +174,15 @@ Dùng checkpoint E2 `ti_ce`, `ti_dfd` (3 seed) và teacher. Xuất ONNX FP32 và
 7. **Tổng hợp tập trung:** chỉ một người (Vinh) gom `metrics.csv` của mọi run, kiểm tra commit, tag và data identity, rồi mới làm bảng kết quả.
 8. **Ghi nền tảng:** đặt `DFD_PLATFORM=colab`, `kaggle` hoặc `local` trước khi chạy. GPU thật được ghi tự động.
 
-## 6. Phân công
+## 6. Phân công và lịch
 
-### Code còn thiếu
-
-| Việc | Cần cho | Người code | Người review | Hạn |
-|---|---|---|---|---|
-| Train VietOCR, CRNN và xuất CSV dự đoán | E1 | Tuấn (Task 12) | Tiến | 20/11 |
-| Xuất ONNX FP32 / INT8, dự đoán ra CSV, đo độ trễ | E4, E6 | Tuấn (Task 19) | Vinh | 24/11 |
-| Kiểm tra teacher, train lại nếu cần (quyết định 2) | Mọi run KD | Tuấn | Vinh | 17/11 |
-| Sửa `dfd/metrics.py` theo quyết định 4 (mẫu số Component ER, insert/delete báo riêng, ký hiệu không hợp lệ `\ufffd`), kèm test | Mọi bảng có ER | Tiến (Task 10) | Vinh | 21/11. Tuning chỉ dùng word acc và 1-NED nên không bị chặn |
-| Script tổng hợp bảng E2, E3 theo quyết định 3; bootstrap E4 theo quyết định 4 | E2, E3, E4 | Vinh (E2, E3), Tiến (E4) | Chéo | 25/11 |
-
-### Chạy run (48 run train)
-
-Chia theo người có GPU và theo task. Người chạy không nhất thiết là người code.
-
-| Người | Đợt 1 (tag `exp-v1`, 17–20/11) | Đợt 2 (tag `exp-v2`, 21–25/11) | Số run |
-|---|---|---|---|
-| **Vinh** | Tuning DFD: 12 trial | `ti_dfd` s43, s44. E3: `no_tone_weight` × 3, `tone_only_kd` × 1 | 18 |
-| **Tuấn** | Tuning KD thường: 12 trial. Đo mốc 13. VietOCR, CRNN (E1) | `ti_kd` s43, s44. E3: `joint_kd` × 3, `marginal_joint_kd` × 1 | 20 |
-| **Tiến** | `ti_ce` × 3, `ti_factorized` × 3 (chạy ngay, không cần teacher) | E5: 4 run `fraction` | 10 |
-
-Ngoài phần train: Tiến chấm E4, E5 và làm E7. Tuấn làm E6 (đo độ trễ trên một máy). Vinh chạy `select`, khóa cấu hình, tổng hợp E2/E3. Ai xong sớm thì nhận thêm run của người khác qua sheet theo dõi.
-
-### Lịch
-
-| Ngày | Việc |
-|---|---|
-| 16–17/11 | Tuấn kiểm tra teacher (quyết định 2). Merge file này, chạy `e2_tuning.py make`, đặt tag `exp-v1`. Đo mốc 13. Upload dữ liệu, teacher và sheet lên Drive |
-| 17–20/11 | Đợt 1: 24 trial tuning, 6 run `ti_ce` / `ti_factorized`, E1 baseline |
-| 21/11 | Vinh chạy `select`, khóa cấu hình, đặt tag `exp-v2` |
-| 21–25/11 | Đợt 2: E2 seed 43/44, E3, E5 |
-| 24–27/11 | Chấm điểm E4, E5, E6, E7. Tổng hợp bảng |
-| **27/11** | Đóng băng thí nghiệm |
+Đây là kế hoạch nội bộ của nhóm (ai code, ai chạy, lịch theo ngày) và đã hoàn tất, nên không còn được giữ ở đây. Các run thực tế nằm trong `results/runs/<run_id>/` (xem `CHECKPOINTS.md`); mỗi `metadata.json` ghi nền tảng, GPU và commit đã chạy.
 
 ## 7. Các quyết định đã chốt (16/11)
 
 Các quyết định dưới đây áp dụng cho mọi run và mọi bảng kết quả. Muốn đổi thì phải báo cả nhóm **trước** khi nhìn kết quả test.
 
-**1. Dữ liệu: bản của Tiến.** Đây là bản gốc của Task 4–6, đã được rà soát (`docs/PROGRESS_VINH.md`) và có đủ subset đóng băng. Mọi student và mọi lần chấm điểm đều dùng bản này. SHA-256 ghi trong `configs/data_reference.json`.
+**1. Dữ liệu: bản của Tiến.** Đây là bản gốc của Task 4–6, đã được rà soát và có đủ subset đóng băng. Mọi student và mọi lần chấm điểm đều dùng bản này. SHA-256 ghi trong `configs/data_reference.json`.
 
 **2. Teacher: Tuấn tự kiểm tra, train lại nếu cần.** Teacher hiện tại được train trên bản dữ liệu Tuấn tự tạo lại ngày 09/11. Trước khi đặt tag `exp-v1`, Tuấn chạy:
 

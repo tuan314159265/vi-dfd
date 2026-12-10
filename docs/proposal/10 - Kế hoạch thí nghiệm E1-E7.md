@@ -86,4 +86,4 @@ Mỗi E2 model lấy ngẫu nhiên 20 lỗi trên **validation**, gán nhãn th�
 
 ## Thứ tự triển khai
 
-Dữ liệu/metrics → E1 → tuning E2 → E2 ba seed → E3 ưu tiên → E4/E6 → E5/E7 → tổng hợp báo cáo. Theo dõi lịch ở [14 - Tiến độ và rủi ro](14%20-%20Ti%E1%BA%BFn%20%C4%91%E1%BB%99%20v%C3%A0%20r%E1%BB%A7i%20ro.md) và giao run ở [17 - Tái lập và phân chia GPU](17%20-%20T%C3%A1i%20l%E1%BA%ADp%20v%C3%A0%20ph%C3%A2n%20chia%20GPU.md).
+Dữ liệu/metrics → E1 → tuning E2 → E2 ba seed → E3 ưu tiên → E4/E6 → E5/E7 → tổng hợp báo cáo. Các run và lệnh nằm trong `docs/EXPERIMENTS.md` và `configs/run_manifest.csv`.

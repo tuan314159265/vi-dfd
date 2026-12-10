@@ -1,0 +1,2 @@
+run_id,experiment,variant,seed,commit_hash,config_hash,status,created_utc,platform,python_version,torch_version,gpu,unresolved_fields
+20261130T152315Z_teacher_s42_1887a4b1,E1,teacher,42,ec42394b57e7f3796c28a2a792f6c95d65ddfa98,8e74b8ea1195f33e3a870b596b2aa233cfad7ae88e12e8dafab0edf65880511d,prepared,2026-11-30T15:23:15.507720+00:00,colab,3.12.3,2.5.1+cu124,Tesla T4,data.root

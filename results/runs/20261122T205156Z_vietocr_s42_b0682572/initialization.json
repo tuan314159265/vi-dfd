@@ -1,0 +1,6 @@
+{
+  "upstream_commit": "fe8c3a7fc714aec57ab81cec844eb3adf0c1636c",
+  "pretrained": true,
+  "weights_sha256": "0921503a41375a0584268e23ef3d414ea478a8fe8777865c7745d38f2d0bc5db",
+  "weights_source": "/home/tuan/.cache/torch/hub/checkpoints/vgg_seq2seq.pth"
+}

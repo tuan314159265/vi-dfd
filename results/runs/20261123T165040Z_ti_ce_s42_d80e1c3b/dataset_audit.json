@@ -1,0 +1,26 @@
+{
+  "train": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0,
+    "subset": {
+      "fraction": 0.5,
+      "seed": 42,
+      "rule": "whole duplicate groups, sha256 order, ceil(fraction*images)",
+      "images": 540,
+      "images_total": 1080,
+      "crops": 11587,
+      "crops_before": 23267,
+      "image_ids_sha256": "4ba5cdae90ba0a2ae421981db02dd590207e39aae606d82c8ff7697881947a98"
+    }
+  },
+  "validation": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  }
+}

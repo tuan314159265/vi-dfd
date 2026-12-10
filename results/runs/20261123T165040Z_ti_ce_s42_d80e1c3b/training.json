@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "smoke_test": false,
+  "train_audit": {
+    "total": 23269,
+    "kept": 23267,
+    "unsupported": 2,
+    "too_long": 0,
+    "empty": 0,
+    "subset": {
+      "fraction": 0.5,
+      "seed": 42,
+      "rule": "whole duplicate groups, sha256 order, ceil(fraction*images)",
+      "images": 540,
+      "images_total": 1080,
+      "crops": 11587,
+      "crops_before": 23267,
+      "image_ids_sha256": "4ba5cdae90ba0a2ae421981db02dd590207e39aae606d82c8ff7697881947a98"
+    }
+  },
+  "validation_audit": {
+    "total": 2507,
+    "kept": 2507,
+    "unsupported": 0,
+    "too_long": 1,
+    "empty": 0
+  },
+  "config_hash": "901f48447a3ed86419b2a3d4869538ce461725234e2caaaba6d1f790af78da7d",
+  "best_checkpoint": "/content/vi-dfd/results/runs/20261123T165040Z_ti_ce_s42_d80e1c3b/checkpoints/best-epoch=15-validation_word_acc=0.8045.ckpt",
+  "best_validation_word_acc": 0.8045472502708435,
+  "global_steps": 3640,
+  "elapsed_seconds": 1161.5944256950002
+}

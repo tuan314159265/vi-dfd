@@ -1,0 +1,21 @@
+{
+  "config_path": "configs/runs/E5/ti_dfd_s42_fraction25.yaml",
+  "config_sha256": "7d6702321303b1fcd56123dcada9216b2ec4d4c035609775f35a4732b1badb97",
+  "commit": "ec42394b57e7f3796c28a2a792f6c95d65ddfa98",
+  "smoke_test": false,
+  "status": "done",
+  "run_id": "20261123T171236Z_ti_dfd_s42_e48a9b74",
+  "tags": [
+    "exp-v2"
+  ],
+  "best_checkpoint": "best-epoch=19-validation_word_acc=0.7499.ckpt",
+  "word_acc_all": {
+    "test": 0.706569,
+    "unseen_test": 0.741955
+  },
+  "train_seconds": 813.0,
+  "eval_seconds": 50.1,
+  "platform": "colab",
+  "worker": "tien-acc1-9c89",
+  "finished_utc": "2026-11-23T17:26:47.064930+00:00"
+}

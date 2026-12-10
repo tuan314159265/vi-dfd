@@ -1,0 +1,24 @@
+{
+  "freeze_sha256": "77a40829740d5e51cac1568dd2f8c46e02ad289c42465f31a63fda2235971ec8",
+  "vocabulary_fingerprint": "5958403f4ca3a84c80d007a9af14c1f9cfd9ffa7dd0fd3cd812c65140911360d",
+  "word_crop_counts": {
+    "train": 23269,
+    "val": 2507,
+    "test": 7201,
+    "unseen_test": 10068
+  },
+  "lmdb_sha256": {
+    "train": "af658c68e81f2eafddbe82898ac117f829df787198c961422ac70c35b77a7246",
+    "val": "e8648b1bdcd5fd36a7cd5c0a7439b05463917176960e72e0c148e76cc1e5a802"
+  },
+  "training_subset": {
+    "fraction": 0.5,
+    "seed": 42,
+    "rule": "whole duplicate groups, sha256 order, ceil(fraction*images)",
+    "images": 540,
+    "images_total": 1080,
+    "crops": 11587,
+    "crops_before": 23267,
+    "image_ids_sha256": "4ba5cdae90ba0a2ae421981db02dd590207e39aae606d82c8ff7697881947a98"
+  }
+}
